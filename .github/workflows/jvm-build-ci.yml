@@ -6,6 +6,7 @@ on:
       - main
       - master
     paths-ignore:
+      - 'androidApp/**'
       - 'iosApp/**'
       - '**.md'
       - 'LICENSE'
@@ -16,12 +17,17 @@ on:
       - main
       - master
     paths-ignore:
+      - 'androidApp/**'
       - 'iosApp/**'
       - '**.md'
       - 'LICENSE'
       - '.gitignore'
       - '.editorconfig'
   workflow_dispatch:
+
+concurrency:
+  group: jvm-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
