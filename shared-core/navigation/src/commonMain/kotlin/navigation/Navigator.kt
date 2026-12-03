@@ -6,7 +6,6 @@ import androidx.navigation3.runtime.NavKey
 import androidx.savedstate.serialization.SavedStateConfiguration
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 
 /**
  * Controller for navigation events, modifying [NavigationState].
@@ -16,8 +15,8 @@ import kotlinx.coroutines.flow.asSharedFlow
  */
 class Navigator(val state: NavigationState) {
 
-    private val _reselectEvents = MutableSharedFlow<NavKey>(extraBufferCapacity = 1)
-    val reselectEvents: SharedFlow<NavKey> = _reselectEvents.asSharedFlow()
+    val reselectEvents: SharedFlow<NavKey>
+        field = MutableSharedFlow<NavKey>(extraBufferCapacity = 1)
 
     val backStack: List<NavKey>
         get() = state.backStack
@@ -54,7 +53,7 @@ class Navigator(val state: NavigationState) {
             }
         } else {
             // Already at root of tab: emit reselect event (e.g. scroll to top)
-            _reselectEvents.tryEmit(key)
+            reselectEvents.tryEmit(key)
         }
     }
 

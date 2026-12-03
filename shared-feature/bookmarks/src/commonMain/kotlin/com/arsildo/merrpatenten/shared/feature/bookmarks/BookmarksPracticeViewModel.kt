@@ -6,7 +6,6 @@ import com.arsildo.merrpatenten.shared.core.data.BookmarksRepository
 import com.arsildo.merrpatenten.shared.core.model.BookmarkedQuestion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -28,17 +27,17 @@ data class BookmarksPracticeUiState(
 
 class BookmarksPracticeViewModel(private val category: String, private val bookmarksRepository: BookmarksRepository) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(BookmarksPracticeUiState(category = category))
-    val uiState: StateFlow<BookmarksPracticeUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<BookmarksPracticeUiState>
+        field = MutableStateFlow(BookmarksPracticeUiState(category = category))
 
     init {
         loadBookmarks()
     }
 
     fun loadBookmarks() = viewModelScope.launch {
-        _uiState.update { it.copy(isLoading = true) }
+        uiState.update { it.copy(isLoading = true) }
         val list = bookmarksRepository.getBookmarkedQuestions(category).first()
-        _uiState.update {
+        uiState.update {
             it.copy(
                 questions = list.shuffled(),
                 currentIndex = 0,
@@ -53,12 +52,12 @@ class BookmarksPracticeViewModel(private val category: String, private val bookm
     }
 
     fun submitAnswer(selectedAnswer: String) {
-        val state = _uiState.value
+        val state = uiState.value
         val current = state.currentQuestion ?: return
         if (state.isAnswerRevealed) return
 
         val isCorrect = selectedAnswer.trim().equals(current.question.answer.trim(), ignoreCase = true)
-        _uiState.update {
+        uiState.update {
             it.copy(
                 selectedAnswer = selectedAnswer,
                 isAnswerRevealed = true,
@@ -70,10 +69,10 @@ class BookmarksPracticeViewModel(private val category: String, private val bookm
     }
 
     fun nextQuestion() {
-        val state = _uiState.value
+        val state = uiState.value
         val nextIdx = state.currentIndex + 1
         if (nextIdx < state.questions.size) {
-            _uiState.update {
+            uiState.update {
                 it.copy(
                     currentIndex = nextIdx,
                     selectedAnswer = null,

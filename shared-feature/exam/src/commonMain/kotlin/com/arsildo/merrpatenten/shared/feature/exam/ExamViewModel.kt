@@ -82,18 +82,18 @@ internal class ExamViewModel(
 
     private var timerJob: Job? = null
 
-    private val _timer = MutableStateFlow(examType.initialTimer)
-    val timer: StateFlow<String> = _timer.asStateFlow()
+    val timer: StateFlow<String>
+        field = MutableStateFlow(examType.initialTimer)
 
-    private val _targetPage = MutableStateFlow<Int?>(null)
-    val targetPage: StateFlow<Int?> = _targetPage.asStateFlow()
+    val targetPage: StateFlow<Int?>
+        field = MutableStateFlow<Int?>(null)
 
     fun navigateToPage(page: Int) {
-        _targetPage.value = page
+        targetPage.value = page
     }
 
     fun onPageNavigated() {
-        _targetPage.value = null
+        targetPage.value = null
     }
 
     private val _internalUiState = MutableStateFlow(
@@ -154,7 +154,7 @@ internal class ExamViewModel(
                     errors = 0,
                 )
             }
-            _timer.value = examType.initialTimer
+            timer.value = examType.initialTimer
             startCountdown()
         } catch (e: Exception) {
             println("Error in startExam($category): ${e.message}")
@@ -171,12 +171,12 @@ internal class ExamViewModel(
                     return@launch
                 }
                 val formatted = formatTimer(remainingMillis)
-                _timer.value = formatted
+                timer.value = formatted
                 delay(1000L.milliseconds)
                 remainingMillis -= 1000L
             }
             if (!_internalUiState.value.isCompleted) {
-                _timer.value = formatTimer(0)
+                timer.value = formatTimer(0)
                 concludeExam()
             }
         }
@@ -204,7 +204,7 @@ internal class ExamViewModel(
             )
         }
 
-        saveExamResult(errors = errors, timeSpent = _timer.value, mistakePositions = mistakePositions)
+        saveExamResult(errors = errors, timeSpent = timer.value, mistakePositions = mistakePositions)
     }
 
     fun checkTrueAtPosition(position: Int) {

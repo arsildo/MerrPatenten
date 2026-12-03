@@ -6,7 +6,6 @@ import com.arsildo.merrpatenten.shared.core.data.MistakesRepository
 import com.arsildo.merrpatenten.shared.core.model.MistakeQuestion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -30,17 +29,17 @@ data class MistakesPracticeUiState(
 
 class MistakesPracticeViewModel(private val category: String, private val mistakesRepository: MistakesRepository) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(MistakesPracticeUiState(category = category))
-    val uiState: StateFlow<MistakesPracticeUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<MistakesPracticeUiState>
+        field = MutableStateFlow(MistakesPracticeUiState(category = category))
 
     init {
         loadMistakes()
     }
 
     fun loadMistakes() = viewModelScope.launch {
-        _uiState.update { it.copy(isLoading = true) }
+        uiState.update { it.copy(isLoading = true) }
         val list = mistakesRepository.getMistakeQuestions(category).first()
-        _uiState.update {
+        uiState.update {
             it.copy(
                 questions = list.shuffled(),
                 currentIndex = 0,
@@ -57,7 +56,7 @@ class MistakesPracticeViewModel(private val category: String, private val mistak
     }
 
     fun submitAnswer(selectedAnswer: String) = viewModelScope.launch {
-        val state = _uiState.value
+        val state = uiState.value
         val current = state.currentQuestion ?: return@launch
         if (state.isAnswerRevealed) return@launch
 
@@ -69,7 +68,7 @@ class MistakesPracticeViewModel(private val category: String, private val mistak
             masteryThreshold = 2,
         )
 
-        _uiState.update {
+        uiState.update {
             it.copy(
                 selectedAnswer = selectedAnswer,
                 isAnswerRevealed = true,
@@ -82,12 +81,12 @@ class MistakesPracticeViewModel(private val category: String, private val mistak
     }
 
     fun nextQuestion() {
-        val state = _uiState.value
+        val state = uiState.value
         val nextIdx = state.currentIndex + 1
         if (nextIdx >= state.questions.size) {
-            _uiState.update { it.copy(isPracticeFinished = true) }
+            uiState.update { it.copy(isPracticeFinished = true) }
         } else {
-            _uiState.update {
+            uiState.update {
                 it.copy(
                     currentIndex = nextIdx,
                     selectedAnswer = null,
