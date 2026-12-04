@@ -5,6 +5,8 @@ import androidx.compose.runtime.Composable
 
 actual val supportsDynamicColor: Boolean = false
 
+actual val isWeb: Boolean = true
+
 @Composable
 actual fun getColorScheme(darkTheme: Boolean, dynamicColor: Boolean): ColorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 

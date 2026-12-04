@@ -14,3 +14,4 @@ const val BLITZ_DURATION_RELEASE: Long = 601000L
 
 const val GITHUB_URL = "https://github.com/arsildo"
 const val DPSHTRR_HELP = "https://www.dpshtrr.al/leje-drejtimi/materiale-udhezuese"
+const val PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.arsildo.merrpatenten"

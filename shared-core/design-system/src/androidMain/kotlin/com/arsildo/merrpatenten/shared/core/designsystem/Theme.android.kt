@@ -15,6 +15,8 @@ import androidx.core.view.WindowCompat
 
 actual val supportsDynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
+actual val isWeb: Boolean = false
+
 @Composable
 actual fun getColorScheme(darkTheme: Boolean, dynamicColor: Boolean): ColorScheme = when {
     dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
