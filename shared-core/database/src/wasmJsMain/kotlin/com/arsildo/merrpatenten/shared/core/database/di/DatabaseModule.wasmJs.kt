@@ -11,7 +11,10 @@ import org.w3c.dom.Worker
 
 internal const val WEB_DATABASE_NAME = "merrpatenten.db"
 
-private fun createSqliteWorker(): Worker = Worker("./sqlite-worker.js")
+// index.html starts the worker before the app has even downloaded, so SQLite and the database are
+// ready by the time Room opens it. Falls back to a fresh worker (e.g. when not served via index.html).
+private fun createSqliteWorker(): Worker =
+    js("(globalThis.takeSqliteWorker && globalThis.takeSqliteWorker()) || new Worker('./sqlite-worker.js')")
 
 internal fun getDatabaseBuilder(): RoomDatabase.Builder<MerrPatentenDatabase> =
     Room.databaseBuilder<MerrPatentenDatabase>(name = WEB_DATABASE_NAME)

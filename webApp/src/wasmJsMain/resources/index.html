@@ -137,6 +137,20 @@
             font-size: 0.85rem;
             color: #8e8c93;
         }
+        .busy-message {
+            display: none;
+            max-width: 420px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #b0aeb5;
+        }
+        #splash.busy .spinner,
+        #splash.busy .status {
+            display: none;
+        }
+        #splash.busy .busy-message {
+            display: block;
+        }
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
@@ -146,8 +160,6 @@
         Object.defineProperty(navigator, 'languages', { get: () => ['sq-AL', 'sq'], configurable: true });
         Object.defineProperty(navigator, 'language', { get: () => 'sq', configurable: true });
     </script>
-    <script src="coi-serviceworker.js"></script>
-    <script type="application/javascript" src="merrPatenten.js" defer></script>
 </head>
 <body>
     <main id="splash">
@@ -156,9 +168,91 @@
         <p>Simulator falas për testin teorik të patentës DPSHTRR në Shqipëri — pyetësorë për kategoritë A1, A2, B1, B, C1, C, D1, D dhe katalogu i sinjalistikës rrugore.</p>
         <div class="spinner" aria-hidden="true"></div>
         <div class="status">Duke ngarkuar simulatorin…</div>
+        <div class="busy-message">Aplikacioni është i hapur në një skedë tjetër. Mbylleni atë për të vazhduar këtu.</div>
         <noscript>
             <p>Ky aplikacion kërkon JavaScript dhe WebAssembly për të funksionuar.</p>
         </noscript>
     </main>
+    <script>
+        (function () {
+            // Content-hashed .wasm modules, filled in by the wasmJsBrowserDistribution task (empty in dev).
+            // Left to itself the bundle fetches skiko.wasm, skiko-ganesh.wasm and then the font one after
+            // another; preloading lets everything download in parallel.
+            var wasmModules = [/*@WASM_PRELOADS@*/];
+            var preloads = wasmModules.concat([
+                "composeResources/merrpatenten.shared_core.design_system.generated.resources/font/GoogleSansFlex.ttf"
+            ]);
+
+            // Started here so SQLite loads and the database is seeded while the app is still downloading.
+            // DatabaseModule.wasmJs.kt picks it up through takeSqliteWorker().
+            var sqliteWorker = null;
+            window.takeSqliteWorker = function () {
+                var worker = sqliteWorker;
+                sqliteWorker = null;
+                return worker;
+            };
+
+            function boot() {
+                preloads.forEach(function (href) {
+                    var link = document.createElement("link");
+                    link.rel = "preload";
+                    link.as = "fetch";
+                    link.crossOrigin = "anonymous";
+                    link.href = href;
+                    document.head.appendChild(link);
+                });
+                try {
+                    sqliteWorker = new Worker("./sqlite-worker.js");
+                } catch (e) {
+                    console.warn("Could not start SQLite worker early:", e);
+                }
+                var script = document.createElement("script");
+                script.src = "merrPatenten.js";
+                document.head.appendChild(script);
+            }
+
+            // The database storage (opfs-sahpool) can only be used by one tab at a time, so a second tab
+            // waits until the first one is closed.
+            function whenDatabaseIsFree(start) {
+                if (!navigator.locks) {
+                    start();
+                    return;
+                }
+                var splash = document.getElementById("splash");
+                var holdForever = function () {
+                    return new Promise(function () {});
+                };
+                navigator.locks.request("merrpatenten-db", { ifAvailable: true }, function (lock) {
+                    if (lock) {
+                        start();
+                        return holdForever();
+                    }
+                    splash.classList.add("busy");
+                    return navigator.locks.request("merrpatenten-db", function () {
+                        splash.classList.remove("busy");
+                        start();
+                        return holdForever();
+                    });
+                });
+            }
+
+            whenDatabaseIsFree(boot);
+
+            if ("serviceWorker" in navigator) {
+                window.addEventListener("load", function () {
+                    navigator.serviceWorker.register("./sw.js").catch(function (e) {
+                        console.warn("Service worker registration failed:", e);
+                    });
+                    if (wasmModules.length) {
+                        navigator.serviceWorker.ready.then(function (registration) {
+                            if (registration.active) {
+                                registration.active.postMessage({ type: "wasm-modules", urls: wasmModules });
+                            }
+                        });
+                    }
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
