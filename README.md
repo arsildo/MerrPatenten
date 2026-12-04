@@ -12,10 +12,14 @@
   <a href="https://kotlinlang.org/"><img src="https://img.shields.io/badge/Kotlin-2.5.0--RC-7F52FF.svg?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" /></a>
   <a href="https://www.jetbrains.com/lp/compose-multiplatform/"><img src="https://img.shields.io/badge/Compose%20Multiplatform-1.13-4285F4.svg?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Compose Multiplatform" /></a>
   <a href="https://m3.material.io/"><img src="https://img.shields.io/badge/Material%203-Expressive-6750A4.svg?style=flat-square" alt="Material 3" /></a>
-  <a href="https://developer.android.com/"><img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Desktop-3DDC84.svg?style=flat-square&logo=android&logoColor=white" alt="Platforms" /></a>
+  <a href="https://developer.android.com/"><img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Desktop%20%7C%20Web-3DDC84.svg?style=flat-square&logo=android&logoColor=white" alt="Platforms" /></a>
   <a href="https://insert-koin.io/"><img src="https://img.shields.io/badge/DI-Koin%204.3-EC6B56.svg?style=flat-square" alt="Koin" /></a>
   <a href="https://developer.android.com/training/data-storage/room"><img src="https://img.shields.io/badge/Database-Room%20KMP-4285F4.svg?style=flat-square" alt="Room KMP" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License" /></a>
+</p>
+
+<p align="center">
+  <a href="https://arsildo.github.io/MerrPatenten/"><strong>Open the Web App on GitHub Pages</strong></a>
 </p>
 
 ---
@@ -104,6 +108,7 @@ MerrPatenten
 ├── androidApp/               # Native Android application target
 ├── iosApp/                   # iOS SwiftUI application target
 ├── desktopApp/               # Desktop JVM target with Compose Hot Reload & MCP
+├── webApp/                   # Web (Kotlin/Wasm) target with SQLite OPFS and GitHub Pages support
 │
 ├── shared-ui/                # Shared Compose UI entry, NavHost & Koin bindings
 │
@@ -134,7 +139,7 @@ MerrPatenten
 | **Design System** | Compose Material 3 Expressive + Haze 2.1 Glassmorphism |
 | **Navigation** | Jetpack Navigation 3 Multiplatform (`androidx.navigation3` 1.2) |
 | **Lifecycle & State** | JetBrains Lifecycle & ViewModel Multiplatform (`androidx.lifecycle` 2.11) |
-| **Local Database** | Room Multiplatform 2.8 + SQLite Bundled Driver |
+| **Local Database** | Room Multiplatform 3.0 + SQLite Bundled / Web (OPFS) Driver |
 | **Key-Value Storage** | AndroidX DataStore Multiplatform 1.3 |
 | **Dependency Injection** | Koin 4.3 (Compiler Plugin + BOM + Compose) |
 | **Image Loading** | Coil 3.6 (Multiplatform) |
@@ -170,6 +175,15 @@ MerrPatenten
 
 #### iOS
 Open `iosApp/iosApp.xcworkspace` in Xcode, select a simulator or physical iOS device, and press **Run (Cmd + R)**.
+
+#### Web (Kotlin/Wasm)
+```bash
+# Start the local web server
+./gradlew :webApp:wasmJsBrowserDevelopmentRun --no-configuration-cache
+
+# Build the production static bundle
+./gradlew :webApp:wasmJsBrowserDistribution --no-configuration-cache
+```
 
 ---
 
