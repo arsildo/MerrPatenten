@@ -43,6 +43,9 @@ tasks.named<Sync>("wasmJsBrowserDistribution") {
             if (!line.contains(marker)) return@filter line
             // Only webpack's content-hashed modules; sqlite3.wasm is fetched by the worker, not the page.
             val wasmFiles = webpackOutput.listFiles { file -> file.name.matches(Regex("[0-9a-f]{20}\\.wasm")) }.orEmpty()
+            check(wasmFiles.isNotEmpty()) {
+                "No hashed .wasm files found in $webpackOutput"
+            }
             line.replace(marker, wasmFiles.map { "\"${it.name}\"" }.sorted().joinToString(", "))
         }
     }

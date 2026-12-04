@@ -214,8 +214,14 @@
             // The database storage (opfs-sahpool) can only be used by one tab at a time, so a second tab
             // waits until the first one is closed.
             function whenDatabaseIsFree(start) {
-                if (!navigator.locks) {
+                var started = false;
+                var startOnce = function () {
+                    if (started) return;
+                    started = true;
                     start();
+                };
+                if (!navigator.locks) {
+                    startOnce();
                     return;
                 }
                 var splash = document.getElementById("splash");
@@ -224,15 +230,18 @@
                 };
                 navigator.locks.request("merrpatenten-db", { ifAvailable: true }, function (lock) {
                     if (lock) {
-                        start();
+                        startOnce();
                         return holdForever();
                     }
                     splash.classList.add("busy");
                     return navigator.locks.request("merrpatenten-db", function () {
                         splash.classList.remove("busy");
-                        start();
+                        startOnce();
                         return holdForever();
                     });
+                }).catch(function () {
+                    splash.classList.remove("busy");
+                    startOnce();
                 });
             }
 
