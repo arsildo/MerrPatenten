@@ -10,7 +10,7 @@ actual object ApplicationLocaleManager : ApplicationLocaleManagerUseCase {
     actual override fun getLocale(): String = currentLocale
 
     actual override fun setLocale(locale: ApplicationLocale) {
-        currentLocale = locale.localeCode
+        currentLocale = "sq"
     }
 
     actual override fun restartApp() = Unit

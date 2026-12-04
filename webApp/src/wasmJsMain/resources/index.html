@@ -39,7 +39,7 @@
           "url": "https://arsildo.github.io/MerrPatenten/",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Web, Android, iOS, Desktop",
-          "inLanguage": ["sq", "en"],
+          "inLanguage": "sq",
           "isAccessibleForFree": true,
           "description": "Simulator falas për provimin teorik të patentës DPSHTRR në Shqipëri me pyetësorë për kategoritë A1, A2, B1, B, C1, C, D1, D dhe katalogun e sinjalistikës rrugore.",
           "image": "https://arsildo.github.io/MerrPatenten/icon-512.png",
@@ -141,6 +141,11 @@
             to { transform: rotate(360deg); }
         }
     </style>
+    <script>
+        window.__customLocale = 'sq';
+        Object.defineProperty(navigator, 'languages', { get: () => ['sq-AL', 'sq'], configurable: true });
+        Object.defineProperty(navigator, 'language', { get: () => 'sq', configurable: true });
+    </script>
     <script src="coi-serviceworker.js"></script>
     <script type="application/javascript" src="merrPatenten.js" defer></script>
 </head>
