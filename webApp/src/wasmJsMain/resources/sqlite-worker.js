@@ -55,6 +55,9 @@ function getEngine() {
 }
 
 async function installPool(sqlite3) {
+    if (!self.navigator?.storage?.getDirectory) {
+        throw new Error("OPFS storage unavailable");
+    }
     // Access handles of a tab that is closing or reloading can take a moment to be released.
     let lastError;
     for (let attempt = 0; attempt < 8; attempt++) {
@@ -62,7 +65,12 @@ async function installPool(sqlite3) {
             return await sqlite3.installOpfsSAHPoolVfs({ ...POOL_OPTIONS, forceReinitIfPreviouslyFailed: true });
         } catch (e) {
             lastError = e;
-            await new Promise((resolve) => setTimeout(resolve, 100 * (attempt + 1)));
+            if (e && (e.name === "SecurityError" || e.name === "NotSupportedError" || e.name === "TypeError")) {
+                break;
+            }
+            if (attempt < 7) {
+                await new Promise((resolve) => setTimeout(resolve, 100 * (attempt + 1)));
+            }
         }
     }
     throw lastError;
@@ -88,8 +96,11 @@ async function readLegacyOpfsDb(fileName) {
         const handle = await root.getFileHandle(fileName.replace(/^\/+/, ""), { create: false });
         const bytes = new Uint8Array(await (await handle.getFile()).arrayBuffer());
         return isSqliteDb(bytes) ? bytes : null;
-    } catch (_) {
-        return null;
+    } catch (e) {
+        if (e && e.name === "NotFoundError") {
+            return null;
+        }
+        throw e;
     }
 }
 

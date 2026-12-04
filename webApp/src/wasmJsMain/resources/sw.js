@@ -30,20 +30,46 @@ self.addEventListener("fetch", (event) => {
     }
 });
 
+async function openCache() {
+    try {
+        return await caches.open(CACHE_NAME);
+    } catch (_) {
+        return null;
+    }
+}
+
+async function cachePutSafe(cache, request, response) {
+    if (!cache || !response.ok) return;
+    try {
+        await cache.put(request, response.clone());
+    } catch (_) {
+        // Ignore quota/storage errors so a successful network fetch still resolves.
+    }
+}
+
 async function cacheFirst(request) {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
-    if (cached) return cached;
+    const cache = await openCache();
+    if (cache) {
+        try {
+            const cached = await cache.match(request);
+            if (cached) return cached;
+        } catch (_) {}
+    }
     const response = await fetch(request);
-    if (response.ok) await cache.put(request, response.clone());
+    await cachePutSafe(cache, request, response);
     return response;
 }
 
 async function staleWhileRevalidate(event, request) {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
+    const cache = await openCache();
+    let cached;
+    if (cache) {
+        try {
+            cached = await cache.match(request);
+        } catch (_) {}
+    }
     const network = fetch(request).then(async (response) => {
-        if (response.ok) await cache.put(request, response.clone());
+        await cachePutSafe(cache, request, response);
         return response;
     });
     if (cached) {
@@ -60,7 +86,8 @@ self.addEventListener("message", (event) => {
     if (!data || data.type !== "wasm-modules" || !Array.isArray(data.urls)) return;
     const current = new Set(data.urls.map((u) => new URL(u, self.registration.scope).href));
     event.waitUntil((async () => {
-        const cache = await caches.open(CACHE_NAME);
+        const cache = await openCache();
+        if (!cache) return;
         const keys = await cache.keys();
         const cachedUrls = new Set(keys.map((r) => r.url));
         await Promise.all(keys
@@ -69,5 +96,5 @@ self.addEventListener("message", (event) => {
         await Promise.all([...current]
             .filter((u) => !cachedUrls.has(u))
             .map((u) => cache.add(u).catch(() => {})));
-    })());
+    })().catch(() => {}));
 });

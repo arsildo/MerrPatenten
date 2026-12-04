@@ -4,7 +4,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontVariation
 import merrpatenten.shared_core.design_system.generated.resources.GoogleSansFlex
 import merrpatenten.shared_core.design_system.generated.resources.Res
 import org.jetbrains.compose.resources.Font
@@ -12,13 +11,7 @@ import org.jetbrains.compose.resources.Font
 @Composable
 fun GoogleSansFlexTypography(): Typography {
     val googleSansFlex = FontFamily(
-        Font(
-            resource = Res.font.GoogleSansFlex,
-            variationSettings = FontVariation.Settings(
-                FontVariation.grade(value = 20),
-                FontVariation.Setting(name = "ROND", value = 100f),
-            ),
-        ),
+        Font(resource = Res.font.GoogleSansFlex),
     )
 
     return with(MaterialTheme.typography) {
