@@ -1,5 +1,7 @@
 package com.arsildo.merrpatenten.web
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
 import com.arsildo.merrpatenten.shared.core.designsystem.ApplicationLocaleManager
@@ -11,8 +13,12 @@ import kotlinx.browser.document
 fun main() {
     ApplicationLocaleManager.setDefaultLocale()
     initKoin()
-    document.getElementById("splash")?.remove()
     ComposeViewport(document.body!!) {
         MerrPatentenApp()
+        LaunchedEffect(Unit) {
+            // The first frame is drawn in the same animation frame, so the splash never flashes to blank.
+            withFrameNanos { }
+            document.getElementById("splash")?.remove()
+        }
     }
 }

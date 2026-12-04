@@ -32,3 +32,18 @@ kotlin {
         }
     }
 }
+
+// Fill index.html's preload list with the hashed .wasm names webpack emitted, so the browser fetches
+// them in parallel instead of one after another.
+tasks.named<Sync>("wasmJsBrowserDistribution") {
+    val webpackOutput = layout.buildDirectory.dir("kotlin-webpack/wasmJs/productionExecutable").get().asFile
+    filesMatching("index.html") {
+        filter { line ->
+            val marker = "/*@WASM_PRELOADS@*/"
+            if (!line.contains(marker)) return@filter line
+            // Only webpack's content-hashed modules; sqlite3.wasm is fetched by the worker, not the page.
+            val wasmFiles = webpackOutput.listFiles { file -> file.name.matches(Regex("[0-9a-f]{20}\\.wasm")) }.orEmpty()
+            line.replace(marker, wasmFiles.map { "\"${it.name}\"" }.sorted().joinToString(", "))
+        }
+    }
+}
