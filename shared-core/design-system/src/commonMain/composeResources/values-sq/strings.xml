@@ -35,6 +35,9 @@
     <string name="start_exam">FILLO PROVIMIN</string>
     <string name="help">Materiale Udhëzuese</string>
     <string name="help_official">LINKU ZYRTAR NGA DPSHTRR</string>
+    <string name="play_store_title">Shkarko Aplikacionin</string>
+    <string name="play_store_desc">Praktiko edhe pa internet në Android</string>
+    <string name="play_store_badge_content_desc">Shkarko në Google Play</string>
 
     <!-- Exam Screen & Controls -->
     <string name="end_exam">Përfundo provimin</string>

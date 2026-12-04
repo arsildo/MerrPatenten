@@ -101,6 +101,8 @@ val MaterialTheme.semanticColors: SemanticColors
 
 expect val supportsDynamicColor: Boolean
 
+expect val isWeb: Boolean
+
 @Composable
 expect fun getColorScheme(darkTheme: Boolean, dynamicColor: Boolean): ColorScheme
 

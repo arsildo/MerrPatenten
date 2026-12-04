@@ -35,6 +35,9 @@
     <string name="start_exam">START EXAM</string>
     <string name="help">Guidance Materials</string>
     <string name="help_official">OFFICIAL LINK FROM DPSHTRR</string>
+    <string name="play_store_title">Get the Android App</string>
+    <string name="play_store_desc">Practice offline anytime on Android</string>
+    <string name="play_store_badge_content_desc">Get it on Google Play</string>
 
     <!-- Exam Screen & Controls -->
     <string name="end_exam">Finish exam</string>
