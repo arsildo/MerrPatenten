@@ -14,12 +14,13 @@ androidx-core = "1.20.0-rc01"
 androidx-core-splashscreen = "1.2.0"
 androidx-datastore = "1.3.0"
 androidx-graphics-shapes = "1.1.0"
-androidx-room = "2.8.5"
+androidx-room = "3.0.3"
 androidx-sqlite = "2.8.0-alpha04"
 
 # JetBrains Lifecycle & Navigation 3
 androidx-lifecycle = "2.11.0"
 androidx-navigation3 = "1.3.0-alpha01+dev5323"
+navigation3-browser = "1.1.0"
 androidx-savedstate = "1.4.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
@@ -64,11 +65,13 @@ androidx-savedstate-compose = { module = "org.jetbrains.androidx.savedstate:save
 
 # AndroidX - Navigation 3
 androidx-navigation3Ui = { group = "org.jetbrains.androidx.navigation3", name = "navigation3-ui", version.ref = "androidx-navigation3" }
+navigation3-browser = { group = "com.github.terrakok", name = "navigation3-browser", version.ref = "navigation3-browser" }
 
 # Room Multiplatform
-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "androidx-room" }
-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "androidx-room" }
+room-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "androidx-room" }
+room-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "androidx-room" }
 sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "androidx-sqlite" }
+sqlite-web = { group = "androidx.sqlite", name = "sqlite-web", version.ref = "androidx-sqlite" }
 
 # KotlinX
 kotlinx-serializationJson = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
@@ -116,5 +119,5 @@ androidLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref 
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-androidxRoom = { id = "androidx.room", version.ref = "androidx-room" }
+androidxRoom = { id = "androidx.room3", version.ref = "androidx-room" }
 koinCompiler = { id = "io.insert-koin.compiler.plugin", version.ref = "koin-plugin" }

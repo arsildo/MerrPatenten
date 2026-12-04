@@ -1,9 +1,11 @@
 package com.arsildo.merrpatenten.shared.core.database.di
 
-import androidx.room.Room
-import androidx.room.RoomDatabase
+import androidx.room3.Room
+import androidx.room3.RoomDatabase
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.arsildo.merrpatenten.shared.core.database.MerrPatentenDatabase
 import java.io.File
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import merrpatenten.shared_core.design_system.generated.resources.Res
 import org.koin.core.module.Module
@@ -33,6 +35,8 @@ internal fun getDatabaseBuilder(): RoomDatabase.Builder<MerrPatentenDatabase> {
         }
     }
     return Room.databaseBuilder<MerrPatentenDatabase>(name = dbFile.absolutePath)
+        .setDriver(BundledSQLiteDriver())
+        .setQueryCoroutineContext(Dispatchers.IO)
 }
 
 actual val platformDatabaseModule: Module = module {

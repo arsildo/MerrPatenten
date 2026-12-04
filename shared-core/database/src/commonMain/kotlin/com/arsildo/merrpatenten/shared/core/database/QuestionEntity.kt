@@ -1,7 +1,7 @@
 package com.arsildo.merrpatenten.shared.core.database
 
-import androidx.room.ColumnInfo
-import androidx.room.Entity
+import androidx.room3.ColumnInfo
+import androidx.room3.Entity
 import com.arsildo.merrpatenten.shared.core.model.Question
 
 @Entity(

@@ -1,9 +1,9 @@
 package com.arsildo.merrpatenten.shared.core.database
 
-import androidx.room.ConstructedBy
-import androidx.room.Database
-import androidx.room.RoomDatabase
-import androidx.room.RoomDatabaseConstructor
+import androidx.room3.ConstructedBy
+import androidx.room3.Database
+import androidx.room3.RoomDatabase
+import androidx.room3.RoomDatabaseConstructor
 
 @Database(
     entities = [QuestionEntity::class, ExamResultEntity::class, MistakeRecordEntity::class, BookmarkedQuestionEntity::class],

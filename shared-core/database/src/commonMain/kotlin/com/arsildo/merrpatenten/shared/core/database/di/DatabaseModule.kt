@@ -1,17 +1,14 @@
 package com.arsildo.merrpatenten.shared.core.database.di
 
-import androidx.room.RoomDatabase
-import androidx.room.migration.Migration
+import androidx.room3.RoomDatabase
+import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection
-import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import com.arsildo.merrpatenten.shared.core.database.BookmarksDAO
 import com.arsildo.merrpatenten.shared.core.database.ExamResultsDAO
 import com.arsildo.merrpatenten.shared.core.database.MerrPatentenDatabase
 import com.arsildo.merrpatenten.shared.core.database.MistakesDAO
 import com.arsildo.merrpatenten.shared.core.database.QuestionnaireDAO
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -27,7 +24,7 @@ val databaseModule = module {
 }
 
 val MIGRATION_1_2 = object : Migration(1, 2) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL(
             """
             CREATE TABLE IF NOT EXISTS mistake_records (
@@ -44,7 +41,7 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
 }
 
 val MIGRATION_2_3 = object : Migration(2, 3) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL(
             """
             CREATE TABLE IF NOT EXISTS bookmarked_questions (
@@ -64,7 +61,7 @@ internal fun getRoomDatabase(builder: RoomDatabase.Builder<MerrPatentenDatabase>
     .fallbackToDestructiveMigrationOnDowngrade(true)
     .addCallback(
         object : RoomDatabase.Callback() {
-            override fun onOpen(connection: SQLiteConnection) {
+            override suspend fun onOpen(connection: SQLiteConnection) {
                 connection.execSQL(
                     """
                     CREATE TABLE IF NOT EXISTS mistake_records (
@@ -100,6 +97,4 @@ internal fun getRoomDatabase(builder: RoomDatabase.Builder<MerrPatentenDatabase>
             }
         },
     )
-    .setDriver(BundledSQLiteDriver())
-    .setQueryCoroutineContext(Dispatchers.IO)
     .build()

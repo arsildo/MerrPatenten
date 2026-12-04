@@ -1,4 +1,5 @@
 @file:OptIn(
+    org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class,
     org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl::class,
 )
 
@@ -32,6 +33,9 @@ kotlin {
     }
 
     jvm()
+    wasmJs {
+        browser()
+    }
 
     sourceSets {
         commonMain.dependencies {
@@ -39,13 +43,22 @@ kotlin {
             implementation(projects.sharedCore.designSystem)
 
             api(libs.room.runtime)
-            api(libs.sqlite.bundled)
             implementation(libs.kotlinx.coroutinesCore)
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)
         }
         androidMain.dependencies {
+            api(libs.sqlite.bundled)
             implementation(libs.koin.android)
+        }
+        jvmMain.dependencies {
+            api(libs.sqlite.bundled)
+        }
+        iosMain.dependencies {
+            api(libs.sqlite.bundled)
+        }
+        wasmJsMain.dependencies {
+            api(libs.sqlite.web)
         }
     }
 }
@@ -55,8 +68,9 @@ dependencies {
     add("kspJvm", libs.room.compiler)
     add("kspIosArm64", libs.room.compiler)
     add("kspIosSimulatorArm64", libs.room.compiler)
+    add("kspWasmJs", libs.room.compiler)
 }
 
-room {
+room3 {
     schemaDirectory("$projectDir/schemas")
 }
