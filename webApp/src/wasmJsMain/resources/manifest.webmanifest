@@ -1,0 +1,23 @@
+{
+  "name": "Merr Patenten — Testi i Patentës DPSHTRR",
+  "short_name": "Merr Patenten",
+  "description": "Simulator falas online për testin teorik të patentës DPSHTRR në Shqipëri. Pyetësorë për kategoritë A1, A2, B1, B, C1, C, D1, D dhe katalogu i sinjalistikës rrugore.",
+  "lang": "sq",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

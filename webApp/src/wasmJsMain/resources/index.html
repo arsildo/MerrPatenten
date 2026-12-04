@@ -3,7 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merr Patenten</title>
+    <title>Merr Patenten — Testi i Patentës DPSHTRR Online | Pyetësorë A, B, C, D</title>
+    <meta name="description" content="Praktiko testin teorik të patentës DPSHTRR online falas. Pyetësorë zyrtarë për kategoritë A1, A2, B1, B, C1, C, D1, D, katalogu i sinjalistikës rrugore dhe analiza e gabimeve.">
+    <meta name="keywords" content="merr patenten, testi i patentes, pyetesore DPSHTRR, patenta kategoria B, sinjalistika rrugore, provimi teorik i patentes, pyetesore patenta shqiperi">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#121212">
+    <link rel="canonical" href="https://arsildo.github.io/MerrPatenten/">
+
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="sq_AL">
+    <meta property="og:site_name" content="Merr Patenten">
+    <meta property="og:title" content="Merr Patenten — Testi i Patentës DPSHTRR Online">
+    <meta property="og:description" content="Simulator falas online për testin teorik të patentës në Shqipëri. Pyetësorë A1, A2, B1, B, C1, C, D1, D dhe katalogu i plotë i sinjalistikës rrugore.">
+    <meta property="og:url" content="https://arsildo.github.io/MerrPatenten/">
+    <meta property="og:image" content="https://arsildo.github.io/MerrPatenten/icon-512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Merr Patenten — Testi i Patentës DPSHTRR Online">
+    <meta name="twitter:description" content="Praktiko pyetësorët e patentës DPSHTRR online për kategoritë A, B, C, D dhe mëso sinjalistikën rrugore falas.">
+    <meta name="twitter:image" content="https://arsildo.github.io/MerrPatenten/icon-512.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Merr Patenten",
+          "url": "https://arsildo.github.io/MerrPatenten/",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web, Android, iOS, Desktop",
+          "inLanguage": ["sq", "en"],
+          "isAccessibleForFree": true,
+          "description": "Simulator falas për provimin teorik të patentës DPSHTRR në Shqipëri me pyetësorë për kategoritë A1, A2, B1, B, C1, C, D1, D dhe katalogun e sinjalistikës rrugore.",
+          "image": "https://arsildo.github.io/MerrPatenten/icon-512.png",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Cilat kategori patente mbështet Merr Patenten?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Merr Patenten përfshin pyetësorë të plotë për kategoritë A1, A2, B1, B, C1, C, D1 dhe D sipas programit të DPSHTRR."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "A ruhet progresi im në shfletues?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Po. Historiku i testeve, gabimet dhe pyetjet e ruajtura ruhen lokalisht në shfletuesin tuaj me SQLite OPFS pa kërkuar llogari."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "A është Merr Patenten falas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Po, aplikacioni është plotësisht falas dhe me kod të hapur për Android, iOS, Desktop dhe Web."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <style>
         html, body {
             width: 100%;
@@ -12,11 +90,70 @@
             padding: 0;
             overflow: hidden;
             background-color: #121212;
+            color: #e6e1e5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        #splash {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            background-color: #121212;
+            z-index: 9999;
+        }
+        #splash img {
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+        #splash h1 {
+            margin: 0 0 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        #splash p {
+            margin: 0 0 20px;
+            max-width: 420px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #b0aeb5;
+        }
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 12px;
+        }
+        .status {
+            font-size: 0.85rem;
+            color: #8e8c93;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
     <script src="coi-serviceworker.js"></script>
-    <script type="application/javascript" src="merrPatenten.js"></script>
+    <script type="application/javascript" src="merrPatenten.js" defer></script>
 </head>
 <body>
+    <main id="splash">
+        <img src="icon-192.png" alt="Merr Patenten" width="88" height="88">
+        <h1>Merr Patenten</h1>
+        <p>Simulator falas për testin teorik të patentës DPSHTRR në Shqipëri — pyetësorë për kategoritë A1, A2, B1, B, C1, C, D1, D dhe katalogu i sinjalistikës rrugore.</p>
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="status">Duke ngarkuar simulatorin…</div>
+        <noscript>
+            <p>Ky aplikacion kërkon JavaScript dhe WebAssembly për të funksionuar.</p>
+        </noscript>
+    </main>
 </body>
 </html>

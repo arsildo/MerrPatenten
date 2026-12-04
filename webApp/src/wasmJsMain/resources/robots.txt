@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arsildo.github.io/MerrPatenten/sitemap.xml

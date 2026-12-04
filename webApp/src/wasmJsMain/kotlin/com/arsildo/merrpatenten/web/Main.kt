@@ -11,6 +11,7 @@ import kotlinx.browser.document
 fun main() {
     ApplicationLocaleManager.setDefaultLocale()
     initKoin()
+    document.getElementById("splash")?.remove()
     ComposeViewport(document.body!!) {
         MerrPatentenApp()
     }
