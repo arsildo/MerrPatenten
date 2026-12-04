@@ -36,6 +36,7 @@ import com.arsildo.merrpatenten.shared.feature.preferences.navigation.Preference
 import com.arsildo.merrpatenten.shared.feature.preferences.navigation.preferencesEntry
 import com.arsildo.merrpatenten.shared.feature.statistics.navigation.Statistics
 import com.arsildo.merrpatenten.shared.feature.statistics.navigation.statisticsEntry
+import com.arsildo.merrpatenten.shared.ui.navigation.BrowserNavigationSync
 import com.arsildo.merrpatenten.shared.ui.navigation.appSavedStateConfig
 import com.arsildo.merrpatenten.shared.ui.navigation.topLevelDestinations
 import dev.chrisbanes.haze.hazeSource
@@ -86,6 +87,8 @@ fun MerrPatentenApp() {
             topLevelKeys = topLevelKeys,
             configuration = appSavedStateConfig,
         )
+
+        BrowserNavigationSync(currentKeyProvider = { navigator.currentKey })
 
         val currentTopLevel = navigator.currentTab ?: Dashboard
         val showFloatingToolbar = when (navigator.currentKey) {

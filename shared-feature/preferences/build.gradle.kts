@@ -1,4 +1,7 @@
-@file:OptIn(org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl::class)
+@file:OptIn(
+    org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class,
+    org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl::class,
+)
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -31,6 +34,9 @@ kotlin {
         }
     }
     jvm()
+    wasmJs {
+        browser()
+    }
 
     sourceSets {
         commonMain.dependencies {

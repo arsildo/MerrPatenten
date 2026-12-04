@@ -1,4 +1,5 @@
 @file:OptIn(
+    org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class,
     org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl::class,
 )
 
@@ -34,6 +35,9 @@ kotlin {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
     jvm()
+    wasmJs {
+        browser()
+    }
 
     sourceSets {
         commonMain.dependencies {
@@ -90,6 +94,9 @@ kotlin {
         }
         jvmMain.dependencies {
             implementation(libs.kotlinx.coroutinesSwing)
+        }
+        wasmJsMain.dependencies {
+            implementation(libs.navigation3.browser)
         }
     }
 }

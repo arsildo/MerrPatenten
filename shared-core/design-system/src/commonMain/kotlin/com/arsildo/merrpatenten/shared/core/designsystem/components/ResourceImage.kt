@@ -11,11 +11,13 @@ import com.arsildo.merrpatenten.shared.core.designsystem.getImageResource
 import com.arsildo.merrpatenten.shared.core.designsystem.getImageUri
 import org.jetbrains.compose.resources.painterResource
 
+internal expect val preferPainterResource: Boolean
+
 /**
  * Decodes raster question/sign resources asynchronously off the main thread via Coil [AsyncImage]
  * (downsampled and memory-cached), avoiding main-thread `painterResource` jank during scrolling
- * and paging. Falls back to [painterResource] for vector fallback resources (`img_info`) and
- * Compose previews.
+ * and paging. Falls back to [painterResource] for vector fallback resources (`img_info`),
+ * Compose previews, and web targets where Compose Resources fetches over HTTP natively.
  */
 @Composable
 fun ResourceImage(
@@ -24,7 +26,7 @@ fun ResourceImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
 ) {
-    val imageUri = remember(imageId) { getImageUri(imageId) }
+    val imageUri = remember(imageId) { if (preferPainterResource) null else getImageUri(imageId) }
     if (imageUri == null || LocalInspectionMode.current) {
         Image(
             painter = painterResource(getImageResource(imageId)),
