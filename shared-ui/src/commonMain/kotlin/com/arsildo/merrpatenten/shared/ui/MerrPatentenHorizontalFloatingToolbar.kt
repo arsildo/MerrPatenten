@@ -70,7 +70,7 @@ internal fun MerrPatentenHorizontalFloatingToolbar(
             ),
             modifier = Modifier
                 .navigationBarsPadding()
-                .padding(top = 24.dp, bottom = 16.dp)
+                .padding(top = 32.dp, bottom = 16.dp)
                 .clip(FloatingToolbarDefaults.ContainerShape)
                 .hazeBlur(
                     input = HazeInput.Backdrop(hazeState),

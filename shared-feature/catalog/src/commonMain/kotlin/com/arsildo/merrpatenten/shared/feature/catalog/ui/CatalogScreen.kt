@@ -62,7 +62,7 @@ private fun CatalogScreen(
     val hapticFeedback = LocalHapticFeedback.current
     val adaptiveInfo = rememberWindowAdaptiveInfo()
     val startToolbarClearance = rememberStartToolbarClearance(adaptiveInfo.isCompact)
-    val bottomToolbarClearance = if (adaptiveInfo.isCompact) 96.dp else 24.dp
+    val bottomToolbarClearance = if (adaptiveInfo.isCompact) 96.dp else 32.dp
     val windowInsets = if (adaptiveInfo.isDualPane) {
         WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Top)
     } else {

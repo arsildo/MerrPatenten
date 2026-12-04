@@ -141,13 +141,13 @@ private fun BookmarksPracticeScreen(
                         .padding(contentPadding)
                         .consumeWindowInsets(contentPadding)
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp)
-                        .padding(top = 12.dp, bottom = 24.dp)
+                        .padding(horizontal = 16.dp)
+                        .padding(top = 16.dp, bottom = 32.dp)
                         .navigationBarsPadding(),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val progress = (uiState.currentIndex + 1).toFloat() / uiState.questions.size.toFloat()
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,

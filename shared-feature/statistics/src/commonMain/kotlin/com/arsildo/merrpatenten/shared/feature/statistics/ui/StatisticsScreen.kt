@@ -192,8 +192,8 @@ internal fun StatisticsScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(horizontal = 24.dp),
-                                horizontalArrangement = Arrangement.spacedBy(24.dp),
+                                    .padding(horizontal = 32.dp),
+                                horizontalArrangement = Arrangement.spacedBy(32.dp),
                             ) {
                                 Column(
                                     modifier = Modifier

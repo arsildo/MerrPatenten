@@ -132,10 +132,10 @@ internal fun PreferencesScreen(
                             .padding(contentPadding)
                             .consumeWindowInsets(contentPadding)
                             .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 24.dp)
+                            .padding(horizontal = 32.dp)
                             .padding(top = 16.dp, bottom = 32.dp)
                             .navigationBarsPadding(),
-                        horizontalArrangement = Arrangement.spacedBy(24.dp),
+                        horizontalArrangement = Arrangement.spacedBy(32.dp),
                     ) {
                         BehaviorSection(
                             uiState = uiState,
@@ -163,7 +163,7 @@ internal fun PreferencesScreen(
                             .consumeWindowInsets(contentPadding)
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 16.dp),
-                        verticalArrangement = Arrangement.spacedBy(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(32.dp),
                     ) {
                         BehaviorSection(
                             uiState = uiState,

@@ -61,9 +61,9 @@ internal fun DashboardRoute(
 @Composable
 internal fun DashboardScreen(
     modifier: Modifier = Modifier,
+    uiState: DashboardUiState,
     onMistakesClick: () -> Unit,
     onBookmarksClick: () -> Unit = {},
-    uiState: DashboardUiState,
     onStartExamClick: (category: String) -> Unit,
     onStartBlitzExamClick: (category: String) -> Unit,
     onPreferencesClick: () -> Unit,
@@ -124,10 +124,10 @@ internal fun DashboardScreen(
                     .padding(contentPadding)
                     .consumeWindowInsets(contentPadding)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 20.dp, bottom = 24.dp)
+                    .padding(horizontal = 32.dp)
+                    .padding(top = 16.dp, bottom = 32.dp)
                     .navigationBarsPadding(),
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
+                horizontalArrangement = Arrangement.spacedBy(32.dp),
             ) {
                 ExamSection(
                     onStartExamClick = onStartExamClick,
