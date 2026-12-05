@@ -6,16 +6,31 @@
  *   list after each load and older hashes are pruned.
  * - composeResources (font, images, seed DB) aren't hashed: stale-while-revalidate, so a changed
  *   resource shows up one load after a deploy.
- * - Everything else (index.html, merrPatenten.js, sqlite3.*) goes straight to the network.
+ * - Everything else (index.html, merrPatenten.js, sqlite3.*, and Compose .cvr string tables, which
+ *   are byte-offset-indexed by the compiled .wasm) goes straight to the network.
  *
  * It replaces coi-serviceworker.js: registering it at the same scope takes over that registration.
  */
 const CACHE_NAME = "merrpatenten-v1";
 const HASHED_WASM = /\/[0-9a-f]{20}\.wasm$/;
 const COMPOSE_RESOURCES = /\/composeResources\//;
+const CVR_RESOURCE = /\.cvr$/;
 
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (event) => {
+    event.waitUntil((async () => {
+        const cache = await openCache();
+        if (cache) {
+            try {
+                const keys = await cache.keys();
+                await Promise.all(keys
+                    .filter((r) => CVR_RESOURCE.test(new URL(r.url).pathname))
+                    .map((r) => cache.delete(r)));
+            } catch (_) {}
+        }
+        await self.clients.claim();
+    })());
+});
 
 self.addEventListener("fetch", (event) => {
     const request = event.request;
@@ -25,7 +40,7 @@ self.addEventListener("fetch", (event) => {
 
     if (HASHED_WASM.test(url.pathname)) {
         event.respondWith(cacheFirst(request));
-    } else if (COMPOSE_RESOURCES.test(url.pathname)) {
+    } else if (COMPOSE_RESOURCES.test(url.pathname) && !CVR_RESOURCE.test(url.pathname)) {
         event.respondWith(staleWhileRevalidate(event, request));
     }
 });
