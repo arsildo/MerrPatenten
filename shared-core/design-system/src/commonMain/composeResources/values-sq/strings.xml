@@ -117,6 +117,7 @@
     <!-- Language & Localization -->
     <string name="pref_section_localization">Gjuha dhe lokalizimi</string>
     <string name="language">Gjuha</string>
+    <string name="change_language">Ndrysho gjuhën</string>
     <string name="language_description">Ndrysho gjuhën e shfaqjes së aplikacionit</string>
     <string name="english">English</string>
     <string name="albanian">Shqip</string>

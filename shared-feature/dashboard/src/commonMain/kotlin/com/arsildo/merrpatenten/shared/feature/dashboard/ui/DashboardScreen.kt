@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
@@ -81,22 +82,24 @@ internal fun DashboardScreen(
     Scaffold(
         modifier = modifier.startPadding { startToolbarClearance.value },
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 windowInsets = windowInsets,
                 title = {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
+                    Column {
                         Text(
                             text = stringResource(Res.string.app_name),
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                         Text(
                             text = stringResource(Res.string.app_tagline),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 },
@@ -113,6 +116,7 @@ internal fun DashboardScreen(
                         )
                     }
                 },
+                contentPadding = PaddingValues(top = 16.dp),
             )
         },
         contentWindowInsets = windowInsets,

@@ -73,23 +73,6 @@ internal fun PreferencesScreen(
                     title = {
                         Text(text = stringResource(Res.string.preferences))
                     },
-                    actions = {
-                        FilledTonalIconButton(
-                            onClick = {
-                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onLanguageClick()
-                            },
-                            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                contentColor = MaterialTheme.colorScheme.onSurface,
-                            ),
-                        ) {
-                            Icon(
-                                imageVector = Globe,
-                                contentDescription = stringResource(Res.string.language),
-                            )
-                        }
-                    },
                 )
             },
             floatingActionButton = {
@@ -137,12 +120,20 @@ internal fun PreferencesScreen(
                             .navigationBarsPadding(),
                         horizontalArrangement = Arrangement.spacedBy(32.dp),
                     ) {
-                        BehaviorSection(
-                            uiState = uiState,
-                            onImmersiveModeChange = onImmersiveModeChange,
-                            onSaveStatsChange = onSaveStatsChange,
+                        Column(
                             modifier = Modifier.weight(1f),
-                        )
+                            verticalArrangement = Arrangement.spacedBy(32.dp),
+                        ) {
+                            BehaviorSection(
+                                uiState = uiState,
+                                onImmersiveModeChange = onImmersiveModeChange,
+                                onSaveStatsChange = onSaveStatsChange,
+                            )
+
+                            LocalizationSection(
+                                onLanguageClick = onLanguageClick,
+                            )
+                        }
 
                         AppearanceSection(
                             uiState = uiState,
@@ -177,6 +168,10 @@ internal fun PreferencesScreen(
                             onColorSchemeChange = onColorSchemeChange,
                             onDynamicColorSchemeChange = onDynamicColorSchemeChange,
                             onQuestionTextSizeChange = onQuestionTextSizeChange,
+                        )
+
+                        LocalizationSection(
+                            onLanguageClick = onLanguageClick,
                         )
 
                         Spacer(
@@ -316,6 +311,41 @@ private fun AppearanceSection(
                 count = appearanceCount,
             )
         }
+    }
+}
+
+@Composable
+private fun LocalizationSection(onLanguageClick: () -> Unit, modifier: Modifier = Modifier) {
+    val hapticFeedback = LocalHapticFeedback.current
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SectionHeader(title = stringResource(Res.string.pref_section_localization))
+
+        SegmentedListItem(
+            selected = false,
+            onClick = {
+                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onLanguageClick()
+            },
+            colors = ListItemDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                selectedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            ),
+            shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+            leadingContent = {
+                Icon(
+                    imageVector = Globe,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            },
+            content = {
+                Text(text = stringResource(Res.string.change_language))
+            },
+        )
     }
 }
 

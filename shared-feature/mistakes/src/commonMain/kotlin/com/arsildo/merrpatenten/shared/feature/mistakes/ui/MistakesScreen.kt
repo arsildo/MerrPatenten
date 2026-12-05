@@ -62,7 +62,6 @@ fun MistakesRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MistakesScreen(
     uiState: MistakesUiState,
@@ -86,7 +85,7 @@ fun MistakesScreen(
         modifier = modifier
             .startPadding { startToolbarClearance.value },
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 windowInsets = windowInsets,
                 title = {
                     Text(

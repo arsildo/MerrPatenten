@@ -117,6 +117,7 @@
     <!-- Language & Localization -->
     <string name="pref_section_localization">Language &amp; Localization</string>
     <string name="language">Language</string>
+    <string name="change_language">Change language</string>
     <string name="language_description">Change application display language</string>
     <string name="english">English</string>
     <string name="albanian">Shqip</string>
