@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -34,6 +35,7 @@ import com.arsildo.merrpatenten.shared.core.designsystem.icons.BookOpen
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.GraphStar
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.House
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.Settings
+import com.arsildo.merrpatenten.shared.core.designsystem.isWeb
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -72,9 +74,15 @@ internal fun MerrPatentenHorizontalFloatingToolbar(
                 .navigationBarsPadding()
                 .padding(top = 32.dp, bottom = 16.dp)
                 .clip(FloatingToolbarDefaults.ContainerShape)
-                .hazeBlur(
-                    input = HazeInput.Backdrop(hazeState),
-                    style = HazeMaterials.regular(),
+                .then(
+                    if (isWeb) {
+                        Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
+                    } else {
+                        Modifier.hazeBlur(
+                            input = HazeInput.Backdrop(hazeState),
+                            style = HazeMaterials.regular(),
+                        )
+                    },
                 )
                 .border(
                     width = 1.dp,
@@ -114,17 +122,24 @@ internal fun FloatingToolbarNavItem(
         modifier = modifier
             .height(48.dp)
             .clip(CircleShape)
-            .hazeBlur(
-                input = HazeInput.Backdrop(hazeState),
-                style = HazeMaterials.thin(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                ).then(
-                    remember {
-                        HazeBlurStyle {
-                            alpha(hazeAlpha)
-                        }
-                    },
-                ),
+            .then(
+                if (isWeb) {
+                    val indicatorColor = MaterialTheme.colorScheme.secondaryContainer
+                    Modifier.drawBehind { drawRect(indicatorColor, alpha = hazeAlpha) }
+                } else {
+                    Modifier.hazeBlur(
+                        input = HazeInput.Backdrop(hazeState),
+                        style = HazeMaterials.thin(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        ).then(
+                            remember {
+                                HazeBlurStyle {
+                                    alpha(hazeAlpha)
+                                }
+                            },
+                        ),
+                    )
+                },
             )
             .clickable(
                 onClick = {

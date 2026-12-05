@@ -21,6 +21,7 @@ import androidx.navigation3.ui.defaultPopTransitionSpec
 import androidx.navigation3.ui.defaultTransitionSpec
 import com.arsildo.merrpatenten.shared.core.designsystem.MerrPatentenTheme
 import com.arsildo.merrpatenten.shared.core.designsystem.adaptive.rememberAppAdaptiveInfo
+import com.arsildo.merrpatenten.shared.core.designsystem.isWeb
 import com.arsildo.merrpatenten.shared.feature.bookmarks.navigation.*
 import com.arsildo.merrpatenten.shared.feature.catalog.navigation.Catalog
 import com.arsildo.merrpatenten.shared.feature.catalog.navigation.catalogEntry
@@ -211,7 +212,9 @@ fun MerrPatentenApp() {
                 modifier = Modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
-                    .hazeSource(state = hazeState),
+                    // Compose on the web repaints the whole canvas every frame, so a backdrop blur over the
+                    // full screen costs a lot of main-thread time on phones. The web toolbar is opaque instead.
+                    .then(if (isWeb) Modifier else Modifier.hazeSource(state = hazeState)),
             )
             // floating vertical toolbar
             AnimatedVisibility(
