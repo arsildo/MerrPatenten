@@ -15,7 +15,8 @@
 
     <!-- Disclaimer Dialog -->
     <string name="disclaimer_title">Kujdes!</string>
-    <string name="disclaimer_description">Ky aplikacion NUK është një aplikacion zyrtar i aprovuar nga DPSHTRR apo nga qeveria shqiptare, aplikacioni është bazuar në materialet udhëzuese që mund ti gjeni në faqen e parë të aplikacionit ose duke klikuar këtë tekst.</string>
+    <string name="disclaimer_description">Ky aplikacion NUK është një aplikacion zyrtar i aprovuar nga DPSHTRR apo nga qeveria shqiptare, aplikacioni është bazuar në materialet udhëzuese që mund ti gjeni në faqen e parë të aplikacionit ose duke klikuar %1$s.</string>
+    <string name="disclaimer_description_link">këtu</string>
 
     <!-- Dashboard -->
     <string name="dashboard_section_exams">Simulimi i Provimit</string>

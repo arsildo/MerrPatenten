@@ -15,7 +15,8 @@
 
     <!-- Disclaimer Dialog -->
     <string name="disclaimer_title">Warning!</string>
-    <string name="disclaimer_description">This application is NOT an official app approved by DPSHTRR or the Albanian government. The application is based on guidance materials that can be found on the main page of the app or by clicking this text.</string>
+    <string name="disclaimer_description">This application is NOT an official app approved by DPSHTRR or the Albanian government. The application is based on guidance materials that can be found on the main page of the app or by clicking %1$s.</string>
+    <string name="disclaimer_description_link">here</string>
 
     <!-- Dashboard -->
     <string name="dashboard_section_exams">Official Exam Simulations</string>

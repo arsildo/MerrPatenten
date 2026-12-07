@@ -1,7 +1,6 @@
 package com.arsildo.merrpatenten.shared.feature.dashboard.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,8 +30,14 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.arsildo.merrpatenten.shared.core.designsystem.DPSHTRR_HELP
@@ -40,6 +45,7 @@ import com.arsildo.merrpatenten.shared.core.designsystem.MerrPatentenTheme
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.TriangleExclamationPoint
 import merrpatenten.shared_core.design_system.generated.resources.Res
 import merrpatenten.shared_core.design_system.generated.resources.disclaimer_description
+import merrpatenten.shared_core.design_system.generated.resources.disclaimer_description_link
 import merrpatenten.shared_core.design_system.generated.resources.disclaimer_title
 import merrpatenten.shared_core.design_system.generated.resources.results_confirm
 import org.jetbrains.compose.resources.stringResource
@@ -90,15 +96,47 @@ internal fun DisclaimerBottomSheet(modifier: Modifier = Modifier, onDismiss: () 
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            val linkText = stringResource(Res.string.disclaimer_description_link)
+            val fullText = stringResource(Res.string.disclaimer_description, linkText)
+            val linkColor = MaterialTheme.colorScheme.primary
+            val linkStyles = TextLinkStyles(
+                style = SpanStyle(
+                    color = linkColor,
+                    fontWeight = FontWeight.Medium,
+                    textDecoration = TextDecoration.Underline,
+                ),
+                pressedStyle = SpanStyle(
+                    color = linkColor.copy(alpha = 0.7f),
+                    fontWeight = FontWeight.Medium,
+                    textDecoration = TextDecoration.Underline,
+                ),
+            )
+            val annotatedDescription = buildAnnotatedString {
+                val startIndex = fullText.indexOf(linkText)
+                if (startIndex >= 0) {
+                    append(fullText.substring(0, startIndex))
+                    withLink(
+                        LinkAnnotation.Url(
+                            url = DPSHTRR_HELP,
+                            styles = linkStyles,
+                            linkInteractionListener = {
+                                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                uriHandler.openUri(DPSHTRR_HELP)
+                            },
+                        ),
+                    ) {
+                        append(linkText)
+                    }
+                    append(fullText.substring(startIndex + linkText.length))
+                } else {
+                    append(fullText)
+                }
+            }
             Text(
-                text = stringResource(Res.string.disclaimer_description),
+                text = annotatedDescription,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.clickable {
-                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    uriHandler.openUri(DPSHTRR_HELP)
-                },
             )
         }
 
