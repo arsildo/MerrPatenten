@@ -108,8 +108,8 @@ fun MerrPatentenApp() {
         val statisticsSubStack = navigator.state.subStacks[Statistics] ?: error("Statistics stack missing")
         val preferencesSubStack = navigator.state.subStacks[Preferences] ?: error("Preferences stack missing")
 
-        val entries = navigator.state.toEntries(
-            entryProvider = entryProvider {
+        val entryProvider = remember(navigator) {
+            entryProvider {
                 dashboardEntry(
                     backStack = dashboardSubStack,
                     onStartExamClick = { category -> navigator.navigate(Exam(category)) },
@@ -144,7 +144,7 @@ fun MerrPatentenApp() {
                     },
                 )
                 imageDetailsEntry(
-                    backStack = navigator.state.currentSubStack ?: dashboardSubStack,
+                    backStack = dashboardSubStack,
                     onDismiss = { navigator.goBack() },
                 )
                 statisticsEntry(
@@ -154,8 +154,13 @@ fun MerrPatentenApp() {
                 preferencesEntry(
                     backStack = preferencesSubStack,
                 )
-            },
-        )
+            }
+        }
+        val entries = navigator.state.toEntries(entryProvider = entryProvider)
+        val bottomSheetStrategy = remember { BottomSheetSceneStrategy<NavKey>() }
+        val sceneStrategies = remember(bottomSheetStrategy, listDetailStrategy) {
+            listOf(bottomSheetStrategy, listDetailStrategy)
+        }
 
         val hazeState = rememberHazeState()
 
@@ -164,10 +169,7 @@ fun MerrPatentenApp() {
         ) {
             NavDisplay(
                 entries = entries,
-                sceneStrategies = listOf(
-                    remember { BottomSheetSceneStrategy() },
-                    listDetailStrategy,
-                ),
+                sceneStrategies = sceneStrategies,
                 transitionSpec = {
                     val initialIndex = topLevelIndexByContentKey[initialState.entries.lastOrNull()?.contentKey]
                     val targetIndex = topLevelIndexByContentKey[targetState.entries.lastOrNull()?.contentKey]

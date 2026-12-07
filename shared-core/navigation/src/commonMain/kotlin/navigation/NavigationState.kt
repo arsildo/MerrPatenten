@@ -4,8 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.toMutableStateList
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
@@ -110,32 +108,39 @@ fun rememberNavigationState(startKey: NavKey, topLevelKeys: Set<NavKey>, configu
  * Each substack and the root stack maintain their own isolated decorators.
  */
 @Composable
-fun NavigationState.toEntries(entryProvider: (NavKey) -> NavEntry<NavKey>): SnapshotStateList<NavEntry<NavKey>> {
+fun NavigationState.toEntries(entryProvider: (NavKey) -> NavEntry<NavKey>): List<NavEntry<NavKey>> {
+    val rootSaveableDecorator = rememberSaveableStateHolderNavEntryDecorator<NavKey>()
+    val rootViewModelDecorator = rememberSharedViewModelStoreNavEntryDecorator<NavKey>()
+    val rootDecorators = remember(rootSaveableDecorator, rootViewModelDecorator) {
+        listOf(rootSaveableDecorator, rootViewModelDecorator)
+    }
     val rootDecoratedEntries = rememberDecoratedNavEntries(
         backStack = rootStack,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
-            rememberSharedViewModelStoreNavEntryDecorator<NavKey>(),
-        ),
+        entryDecorators = rootDecorators,
         entryProvider = entryProvider,
     )
 
     val subStackDecoratedEntries = subStacks.mapValues { (_, stack) ->
+        val saveableDecorator = rememberSaveableStateHolderNavEntryDecorator<NavKey>()
+        val viewModelDecorator = rememberSharedViewModelStoreNavEntryDecorator<NavKey>()
+        val decorators = remember(saveableDecorator, viewModelDecorator) {
+            listOf(saveableDecorator, viewModelDecorator)
+        }
         rememberDecoratedNavEntries(
             backStack = stack,
-            entryDecorators = listOf(
-                rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
-                rememberSharedViewModelStoreNavEntryDecorator<NavKey>(),
-            ),
+            entryDecorators = decorators,
             entryProvider = entryProvider,
         )
     }
 
-    return if (currentTopLevelKey != null) {
-        topLevelStack
-            .flatMap { subStackDecoratedEntries[it] ?: emptyList() }
-            .toMutableStateList()
-    } else {
-        rootDecoratedEntries.toMutableStateList()
+    val entries by remember(rootDecoratedEntries, subStackDecoratedEntries) {
+        derivedStateOf {
+            if (currentTopLevelKey != null) {
+                topLevelStack.flatMap { subStackDecoratedEntries[it] ?: emptyList() }
+            } else {
+                rootDecoratedEntries
+            }
+        }
     }
+    return entries
 }
