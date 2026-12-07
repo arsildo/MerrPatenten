@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
@@ -64,14 +65,17 @@ internal fun PreferencesScreen(
 
     val windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
 
-    AnimateColorSchemeTransition {
-        Scaffold(
+    Scaffold(
             topBar = {
                 TopAppBar(
                     windowInsets = windowInsets,
                     title = {
                         Text(text = stringResource(Res.string.preferences))
                     },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent,
+                        titleContentColor = MaterialTheme.colorScheme.onBackground,
+                    ),
                 )
             },
             floatingActionButton = {
@@ -182,7 +186,6 @@ internal fun PreferencesScreen(
                 }
             }
         }
-    }
 }
 
 @Composable

@@ -112,7 +112,9 @@ internal expect fun SystemBarAppearanceEffect(darkTheme: Boolean)
 
 @Composable
 fun MerrPatentenTheme(darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = true, content: @Composable () -> Unit) {
-    val colorScheme = getColorScheme(darkTheme = darkTheme, dynamicColor = dynamicColor)
+    val colorScheme = animateColorScheme(
+        getColorScheme(darkTheme = darkTheme, dynamicColor = dynamicColor),
+    )
     val semanticColors = if (darkTheme) DarkSemanticColors else LightSemanticColors
 
     SystemBarAppearanceEffect(darkTheme = darkTheme)
@@ -129,33 +131,66 @@ fun MerrPatentenTheme(darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: 
 
 @Composable
 fun AnimateColorSchemeTransition(content: @Composable () -> Unit) {
+    MaterialExpressiveTheme(
+        colorScheme = animateColorScheme(MaterialTheme.colorScheme),
+        typography = MaterialTheme.typography,
+        shapes = MerrPatentenShapes,
+        content = content,
+    )
+}
+
+@Composable
+private fun animateColorScheme(scheme: ColorScheme): ColorScheme {
     val animation: AnimationSpec<Color> = remember {
         spring(
             dampingRatio = Spring.DampingRatioLowBouncy,
             stiffness = Spring.StiffnessLow,
         )
     }
-    val colors = MaterialTheme.colorScheme.copy(
-        background = animateColorAsState(
-            targetValue = MaterialTheme.colorScheme.background,
-            animationSpec = animation,
-            label = "Background Color Transition",
-        ).value,
-        primary = animateColorAsState(
-            targetValue = MaterialTheme.colorScheme.primary,
-            animationSpec = animation,
-            label = "Primary Color Transition",
-        ).value,
-        secondary = animateColorAsState(
-            targetValue = MaterialTheme.colorScheme.secondary,
-            animationSpec = animation,
-            label = "Secondary Color Transition",
-        ).value,
-    )
-    MaterialExpressiveTheme(
-        colorScheme = colors,
-        typography = MaterialTheme.typography,
-        shapes = MerrPatentenShapes,
-        content = content,
+
+    @Composable
+    fun Color.animated(label: String): Color = animateColorAsState(
+        targetValue = this,
+        animationSpec = animation,
+        label = label,
+    ).value
+
+    return scheme.copy(
+        primary = scheme.primary.animated("Primary"),
+        onPrimary = scheme.onPrimary.animated("OnPrimary"),
+        primaryContainer = scheme.primaryContainer.animated("PrimaryContainer"),
+        onPrimaryContainer = scheme.onPrimaryContainer.animated("OnPrimaryContainer"),
+        inversePrimary = scheme.inversePrimary.animated("InversePrimary"),
+        secondary = scheme.secondary.animated("Secondary"),
+        onSecondary = scheme.onSecondary.animated("OnSecondary"),
+        secondaryContainer = scheme.secondaryContainer.animated("SecondaryContainer"),
+        onSecondaryContainer = scheme.onSecondaryContainer.animated("OnSecondaryContainer"),
+        tertiary = scheme.tertiary.animated("Tertiary"),
+        onTertiary = scheme.onTertiary.animated("OnTertiary"),
+        tertiaryContainer = scheme.tertiaryContainer.animated("TertiaryContainer"),
+        onTertiaryContainer = scheme.onTertiaryContainer.animated("OnTertiaryContainer"),
+        background = scheme.background.animated("Background"),
+        onBackground = scheme.onBackground.animated("OnBackground"),
+        surface = scheme.surface.animated("Surface"),
+        onSurface = scheme.onSurface.animated("OnSurface"),
+        surfaceVariant = scheme.surfaceVariant.animated("SurfaceVariant"),
+        onSurfaceVariant = scheme.onSurfaceVariant.animated("OnSurfaceVariant"),
+        surfaceTint = scheme.surfaceTint.animated("SurfaceTint"),
+        inverseSurface = scheme.inverseSurface.animated("InverseSurface"),
+        inverseOnSurface = scheme.inverseOnSurface.animated("InverseOnSurface"),
+        error = scheme.error.animated("Error"),
+        onError = scheme.onError.animated("OnError"),
+        errorContainer = scheme.errorContainer.animated("ErrorContainer"),
+        onErrorContainer = scheme.onErrorContainer.animated("OnErrorContainer"),
+        outline = scheme.outline.animated("Outline"),
+        outlineVariant = scheme.outlineVariant.animated("OutlineVariant"),
+        scrim = scheme.scrim.animated("Scrim"),
+        surfaceBright = scheme.surfaceBright.animated("SurfaceBright"),
+        surfaceDim = scheme.surfaceDim.animated("SurfaceDim"),
+        surfaceContainerLowest = scheme.surfaceContainerLowest.animated("SurfaceContainerLowest"),
+        surfaceContainerLow = scheme.surfaceContainerLow.animated("SurfaceContainerLow"),
+        surfaceContainer = scheme.surfaceContainer.animated("SurfaceContainer"),
+        surfaceContainerHigh = scheme.surfaceContainerHigh.animated("SurfaceContainerHigh"),
+        surfaceContainerHighest = scheme.surfaceContainerHighest.animated("SurfaceContainerHighest"),
     )
 }
