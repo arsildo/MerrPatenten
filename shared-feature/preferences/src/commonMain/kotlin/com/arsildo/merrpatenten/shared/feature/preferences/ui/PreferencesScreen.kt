@@ -133,9 +133,11 @@ internal fun PreferencesScreen(
                                 onSaveStatsChange = onSaveStatsChange,
                             )
 
-                            LocalizationSection(
-                                onLanguageClick = onLanguageClick,
-                            )
+                            if (!isWeb) {
+                                LocalizationSection(
+                                    onLanguageClick = onLanguageClick,
+                                )
+                            }
                         }
 
                         AppearanceSection(
@@ -173,9 +175,11 @@ internal fun PreferencesScreen(
                             onQuestionTextSizeChange = onQuestionTextSizeChange,
                         )
 
-                        LocalizationSection(
-                            onLanguageClick = onLanguageClick,
-                        )
+                        if (!isWeb) {
+                            LocalizationSection(
+                                onLanguageClick = onLanguageClick,
+                            )
+                        }
 
                         Spacer(
                             modifier = Modifier
