@@ -67,7 +67,7 @@ internal fun PreferencesScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 windowInsets = windowInsets,
                 title = {
                     Text(text = stringResource(Res.string.preferences))
