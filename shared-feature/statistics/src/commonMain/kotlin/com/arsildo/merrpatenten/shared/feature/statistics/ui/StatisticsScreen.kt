@@ -1,5 +1,8 @@
 package com.arsildo.merrpatenten.shared.feature.statistics.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -7,7 +10,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -26,25 +31,18 @@ import com.arsildo.merrpatenten.shared.core.designsystem.adaptive.startPadding
 import com.arsildo.merrpatenten.shared.core.designsystem.components.EmptyStateTone
 import com.arsildo.merrpatenten.shared.core.designsystem.components.ExpressiveEmptyState
 import com.arsildo.merrpatenten.shared.core.designsystem.components.SectionHeader
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.BadgeCheck
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.CircleCheck
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.CircleQuestionMark
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.CircleX
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.CloudExclamationPoint
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.GraphStar
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.Trash
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.TrendingUp
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.TriangleExclamationPoint
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.Trophy
+import com.arsildo.merrpatenten.shared.core.designsystem.icons.*
 import com.arsildo.merrpatenten.shared.core.designsystem.semanticColors
 import com.arsildo.merrpatenten.shared.core.model.ExamResult
 import com.arsildo.merrpatenten.shared.feature.statistics.StatisticsUiState
 import com.arsildo.merrpatenten.shared.feature.statistics.StatisticsViewModel
-import com.arsildo.merrpatenten.shared.feature.statistics.ui.components.*
-import kotlin.math.roundToInt
+import com.arsildo.merrpatenten.shared.feature.statistics.ui.components.PerformanceGraph
+import com.arsildo.merrpatenten.shared.feature.statistics.ui.components.StatSummaryCard
+import com.arsildo.merrpatenten.shared.feature.statistics.ui.components.resultList
 import merrpatenten.shared_core.design_system.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.math.roundToInt
 
 @Composable
 internal fun StatisticsRoute(
@@ -69,6 +67,7 @@ internal fun StatisticsScreen(
 ) {
     val hapticFeedback = LocalHapticFeedback.current
     val adaptiveInfo = rememberWindowAdaptiveInfo()
+    val floatingToolbarClearance = if (adaptiveInfo.isCompact) 88.dp else 0.dp
     val startToolbarClearance = rememberStartToolbarClearance(adaptiveInfo.isCompact)
 
     val windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
@@ -76,34 +75,48 @@ internal fun StatisticsScreen(
     Scaffold(
         modifier = modifier.startPadding { startToolbarClearance.value },
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 windowInsets = windowInsets,
                 title = { Text(text = stringResource(Res.string.statistics)) },
-                actions = {
-                    if (uiState.saveResults && uiState.results.isNotEmpty()) {
-                        FilledTonalIconButton(
-                            onClick = {
-                                hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                                onDeleteResultsClick()
-                            },
-                            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.errorContainer,
-                                contentColor = MaterialTheme.colorScheme.error,
-                            ),
-                            shape = MaterialTheme.shapes.medium,
-                        ) {
-                            Icon(
-                                imageVector = Trash,
-                                contentDescription = stringResource(Res.string.results_delete),
-                            )
-                        }
-                    }
-                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
                     titleContentColor = MaterialTheme.colorScheme.onBackground,
                 ),
             )
+        },
+        floatingActionButton = {
+            AnimatedVisibility(
+                visible = uiState.saveResults && uiState.results.isNotEmpty(),
+                enter = fadeIn(),
+                exit = fadeOut(),
+            ) {
+                ExtendedFloatingActionButton(
+                    onClick = {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                        onDeleteResultsClick()
+                    },
+                    text = {
+                        Text(
+                            text = stringResource(Res.string.results_delete),
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    },
+                    icon = {
+                        Icon(
+                            imageVector = Trash,
+                            contentDescription = null,
+                            modifier = Modifier.size(28.dp),
+                        )
+                    },
+                    elevation = FloatingActionButtonDefaults.loweredElevation(),
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    shape = MaterialTheme.shapes.large,
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .padding(bottom = floatingToolbarClearance),
+                )
+            }
         },
         contentColor = MaterialTheme.colorScheme.onBackground,
         contentWindowInsets = windowInsets,
@@ -143,7 +156,7 @@ internal fun StatisticsScreen(
                         uiState.results.sortedByDescending { it.id }
                     }
                     if (results.isNotEmpty()) {
-                        val (passRate, avgErrors) = remember(results) {
+                        val [passRate, avgErrors] = remember(results) {
                             val passedCount = results.count { it.errors <= ERRORS_ALLOWED }
                             val rate = ((passedCount.toDouble() / results.size) * 100).roundToInt()
                             val totalErrors = results.sumOf { it.errors }
@@ -249,7 +262,7 @@ internal fun StatisticsScreen(
                                     start = 16.dp,
                                     top = 0.dp,
                                     end = 16.dp,
-                                    bottom = 104.dp + navBarBottom,
+                                    bottom = 104.dp + floatingToolbarClearance + navBarBottom,
                                 ),
                                 verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
                                 modifier = Modifier.fillMaxSize(),
