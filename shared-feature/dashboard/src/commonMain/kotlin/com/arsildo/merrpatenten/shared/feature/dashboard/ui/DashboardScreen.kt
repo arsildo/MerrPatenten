@@ -75,6 +75,7 @@ internal fun DashboardScreen(
     val hapticFeedback = LocalHapticFeedback.current
     val adaptiveInfo = rememberWindowAdaptiveInfo()
     val isMultiColumn = adaptiveInfo.isDualPane
+    val floatingToolbarClearance = if (adaptiveInfo.isCompact) 88.dp else 0.dp
     val startToolbarClearance = rememberStartToolbarClearance(adaptiveInfo.isCompact)
 
     val windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
@@ -103,20 +104,35 @@ internal fun DashboardScreen(
                         )
                     }
                 },
-                actions = {
-                    IconButton(
-                        onClick = {
-                            hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onDisclaimerClick()
-                        },
-                    ) {
-                        Icon(
-                            imageVector = Info,
-                            contentDescription = stringResource(Res.string.info),
-                        )
-                    }
-                },
                 contentPadding = PaddingValues(top = 16.dp),
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = {
+                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onDisclaimerClick()
+                },
+                text = {
+                    Text(
+                        text = stringResource(Res.string.info),
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                },
+                icon = {
+                    Icon(
+                        imageVector = Info,
+                        contentDescription = null,
+                        modifier = Modifier.size(28.dp),
+                    )
+                },
+                elevation = FloatingActionButtonDefaults.loweredElevation(),
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                shape = MaterialTheme.shapes.large,
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .padding(bottom = floatingToolbarClearance),
             )
         },
         contentWindowInsets = windowInsets,
@@ -155,7 +171,7 @@ internal fun DashboardScreen(
                     .consumeWindowInsets(contentPadding)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
-                    .padding(top = 32.dp, bottom = 128.dp)
+                    .padding(top = 32.dp, bottom = 128.dp + floatingToolbarClearance)
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
