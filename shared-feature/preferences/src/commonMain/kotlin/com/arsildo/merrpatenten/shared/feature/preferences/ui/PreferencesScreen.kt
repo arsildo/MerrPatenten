@@ -25,7 +25,6 @@ import com.arsildo.merrpatenten.shared.core.designsystem.icons.*
 import com.arsildo.merrpatenten.shared.feature.preferences.PreferencesUiState
 import com.arsildo.merrpatenten.shared.feature.preferences.PreferencesViewModel
 import merrpatenten.shared_core.design_system.generated.resources.*
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -89,7 +88,7 @@ internal fun PreferencesScreen(
                     },
                     icon = {
                         Icon(
-                            painter = painterResource(Res.drawable.github),
+                            imageVector = Github,
                             contentDescription = null,
                             modifier = Modifier.size(28.dp),
                         )
