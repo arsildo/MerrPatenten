@@ -39,10 +39,10 @@ import com.arsildo.merrpatenten.shared.feature.statistics.StatisticsViewModel
 import com.arsildo.merrpatenten.shared.feature.statistics.ui.components.PerformanceGraph
 import com.arsildo.merrpatenten.shared.feature.statistics.ui.components.StatSummaryCard
 import com.arsildo.merrpatenten.shared.feature.statistics.ui.components.resultList
+import kotlin.math.roundToInt
 import merrpatenten.shared_core.design_system.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import kotlin.math.roundToInt
 
 @Composable
 internal fun StatisticsRoute(
