@@ -12,6 +12,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
@@ -128,10 +129,12 @@ fun MerrPatentenTheme(darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: 
 
 @Composable
 fun AnimateColorSchemeTransition(content: @Composable () -> Unit) {
-    val animation: AnimationSpec<Color> = spring(
-        dampingRatio = Spring.DampingRatioLowBouncy,
-        stiffness = Spring.StiffnessLow,
-    )
+    val animation: AnimationSpec<Color> = remember {
+        spring(
+            dampingRatio = Spring.DampingRatioLowBouncy,
+            stiffness = Spring.StiffnessLow,
+        )
+    }
     val colors = MaterialTheme.colorScheme.copy(
         background = animateColorAsState(
             targetValue = MaterialTheme.colorScheme.background,
@@ -144,14 +147,14 @@ fun AnimateColorSchemeTransition(content: @Composable () -> Unit) {
             label = "Primary Color Transition",
         ).value,
         secondary = animateColorAsState(
-            targetValue = MaterialTheme.colorScheme.primary,
+            targetValue = MaterialTheme.colorScheme.secondary,
             animationSpec = animation,
             label = "Secondary Color Transition",
         ).value,
     )
     MaterialExpressiveTheme(
         colorScheme = colors,
-        typography = GoogleSansFlexTypography(),
+        typography = MaterialTheme.typography,
         shapes = MerrPatentenShapes,
         content = content,
     )
