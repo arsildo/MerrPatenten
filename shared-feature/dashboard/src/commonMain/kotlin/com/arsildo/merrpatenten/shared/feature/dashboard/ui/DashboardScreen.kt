@@ -1,12 +1,16 @@
 package com.arsildo.merrpatenten.shared.feature.dashboard.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
@@ -79,12 +83,29 @@ internal fun DashboardScreen(
     val startToolbarClearance = rememberStartToolbarClearance(adaptiveInfo.isCompact)
 
     val windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+    val backgroundColor = MaterialTheme.colorScheme.background
+    val topBarGradient = remember(backgroundColor) {
+        Brush.verticalGradient(
+            0.00f to backgroundColor,
+            0.25f to backgroundColor.copy(alpha = 0.96f),
+            0.50f to backgroundColor.copy(alpha = 0.82f),
+            0.70f to backgroundColor.copy(alpha = 0.56f),
+            0.85f to backgroundColor.copy(alpha = 0.25f),
+            0.95f to backgroundColor.copy(alpha = 0.06f),
+            1.00f to Color.Transparent,
+        )
+    }
 
     Scaffold(
         modifier = modifier.startPadding { startToolbarClearance.value },
         topBar = {
             CenterAlignedTopAppBar(
                 windowInsets = windowInsets,
+                modifier = Modifier.background(brush = topBarGradient),
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
                 title = {
                     Column {
                         Text(
@@ -141,9 +162,9 @@ internal fun DashboardScreen(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
                     .padding(contentPadding)
                     .consumeWindowInsets(contentPadding)
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 32.dp)
                     .padding(top = 16.dp, bottom = 32.dp)
                     .navigationBarsPadding(),
@@ -167,9 +188,9 @@ internal fun DashboardScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
                     .padding(contentPadding)
                     .consumeWindowInsets(contentPadding)
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
                     .padding(top = 32.dp, bottom = 128.dp + floatingToolbarClearance)
                     .navigationBarsPadding(),
