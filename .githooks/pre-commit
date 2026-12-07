@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -e
+
+staged_kotlin=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(kt|kts)$' || true)
+if [ -z "$staged_kotlin" ]; then
+    exit 0
+fi
+
+./gradlew ktlintCheck
