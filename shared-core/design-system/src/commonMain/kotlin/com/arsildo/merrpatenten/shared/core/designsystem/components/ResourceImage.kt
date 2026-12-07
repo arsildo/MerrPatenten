@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import coil3.compose.AsyncImage
 import com.arsildo.merrpatenten.shared.core.designsystem.getImageResource
 import com.arsildo.merrpatenten.shared.core.designsystem.getImageUri
+import com.arsildo.merrpatenten.shared.core.designsystem.icons.ImgInfo
 import org.jetbrains.compose.resources.painterResource
 
 internal expect val preferPainterResource: Boolean
@@ -16,8 +17,9 @@ internal expect val preferPainterResource: Boolean
 /**
  * Decodes raster question/sign resources asynchronously off the main thread via Coil [AsyncImage]
  * (downsampled and memory-cached), avoiding main-thread `painterResource` jank during scrolling
- * and paging. Falls back to [painterResource] for vector fallback resources (`img_info`),
- * Compose previews, and web targets where Compose Resources fetches over HTTP natively.
+ * and paging. Renders compiled [ImgInfo] directly for questions without an image, and falls back
+ * to [painterResource] for Compose previews and web targets where Compose Resources fetches over
+ * HTTP natively.
  */
 @Composable
 fun ResourceImage(
@@ -26,10 +28,20 @@ fun ResourceImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
 ) {
+    val resource = remember(imageId) { getImageResource(imageId) }
+    if (resource == null) {
+        Image(
+            imageVector = ImgInfo,
+            contentDescription = contentDescription,
+            contentScale = contentScale,
+            modifier = modifier,
+        )
+        return
+    }
     val imageUri = remember(imageId) { if (preferPainterResource) null else getImageUri(imageId) }
     if (imageUri == null || LocalInspectionMode.current) {
         Image(
-            painter = painterResource(getImageResource(imageId)),
+            painter = painterResource(resource),
             contentDescription = contentDescription,
             contentScale = contentScale,
             modifier = modifier,

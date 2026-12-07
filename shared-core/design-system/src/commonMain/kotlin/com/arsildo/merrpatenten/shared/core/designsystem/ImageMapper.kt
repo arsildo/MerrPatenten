@@ -4,7 +4,7 @@ import merrpatenten.shared_core.design_system.generated.resources.*
 import org.jetbrains.compose.resources.DrawableResource
 
 @Suppress("MagicNumber")
-fun getImageResource(id: Int): DrawableResource = when (id) {
+fun getImageResource(id: Int): DrawableResource? = when (id) {
     1 -> Res.drawable.img_1
     2 -> Res.drawable.img_2
     3 -> Res.drawable.img_3
@@ -515,7 +515,7 @@ fun getImageResource(id: Int): DrawableResource = when (id) {
     958 -> Res.drawable.img_958
     959 -> Res.drawable.img_959
     960 -> Res.drawable.img_960
-    else -> Res.drawable.img_info
+    else -> null
 }
 
 private val jpgImageIds = setOf(
@@ -525,7 +525,7 @@ private val jpgImageIds = setOf(
 private val pngImageIds = setOf(207)
 
 fun getImageUri(id: Int): String? {
-    if (getImageResource(id) == Res.drawable.img_info) return null
+    if (getImageResource(id) == null) return null
     val ext = when (id) {
         in jpgImageIds -> "jpg"
         in pngImageIds -> "png"
