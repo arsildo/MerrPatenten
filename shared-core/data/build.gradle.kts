@@ -18,6 +18,7 @@ kotlin {
             }
         }
         minSdk = 31
+        withHostTest {}
     }
 
     iosArm64()
