@@ -66,99 +66,65 @@ internal fun PreferencesScreen(
     val windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
 
     Scaffold(
-            topBar = {
-                TopAppBar(
-                    windowInsets = windowInsets,
-                    title = {
-                        Text(text = stringResource(Res.string.preferences))
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent,
-                        titleContentColor = MaterialTheme.colorScheme.onBackground,
-                    ),
-                )
-            },
-            floatingActionButton = {
-                ExtendedFloatingActionButton(
-                    onClick = {
-                        hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        uriHandler.openUri(GITHUB_URL)
-                    },
-                    text = {
-                        Text(
-                            text = stringResource(Res.string.github),
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    },
-                    icon = {
-                        Icon(
-                            imageVector = Github,
-                            contentDescription = null,
-                            modifier = Modifier.size(28.dp),
-                        )
-                    },
-                    elevation = FloatingActionButtonDefaults.loweredElevation(),
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    shape = MaterialTheme.shapes.large,
+        topBar = {
+            TopAppBar(
+                windowInsets = windowInsets,
+                title = {
+                    Text(text = stringResource(Res.string.preferences))
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    titleContentColor = MaterialTheme.colorScheme.onBackground,
+                ),
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = {
+                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    uriHandler.openUri(GITHUB_URL)
+                },
+                text = {
+                    Text(
+                        text = stringResource(Res.string.github),
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                },
+                icon = {
+                    Icon(
+                        imageVector = Github,
+                        contentDescription = null,
+                        modifier = Modifier.size(28.dp),
+                    )
+                },
+                elevation = FloatingActionButtonDefaults.loweredElevation(),
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                shape = MaterialTheme.shapes.large,
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .padding(bottom = floatingToolbarClearance),
+            )
+        },
+        contentColor = MaterialTheme.colorScheme.onBackground,
+        contentWindowInsets = windowInsets,
+        modifier = modifier.startPadding { startToolbarClearance.value },
+    ) { contentPadding ->
+        when (isDualPane) {
+            true -> {
+                Row(
                     modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(bottom = floatingToolbarClearance),
-                )
-            },
-            contentColor = MaterialTheme.colorScheme.onBackground,
-            contentWindowInsets = windowInsets,
-            modifier = modifier.startPadding { startToolbarClearance.value },
-        ) { contentPadding ->
-            when (isDualPane) {
-                true -> {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(contentPadding)
-                            .consumeWindowInsets(contentPadding)
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 32.dp)
-                            .padding(top = 16.dp, bottom = 32.dp)
-                            .navigationBarsPadding(),
-                        horizontalArrangement = Arrangement.spacedBy(32.dp),
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(32.dp),
-                        ) {
-                            BehaviorSection(
-                                uiState = uiState,
-                                onImmersiveModeChange = onImmersiveModeChange,
-                                onSaveStatsChange = onSaveStatsChange,
-                            )
-
-                            if (!isWeb) {
-                                LocalizationSection(
-                                    onLanguageClick = onLanguageClick,
-                                )
-                            }
-                        }
-
-                        AppearanceSection(
-                            uiState = uiState,
-                            onFollowSystemChange = onFollowSystemChange,
-                            onColorSchemeChange = onColorSchemeChange,
-                            onDynamicColorSchemeChange = onDynamicColorSchemeChange,
-                            onQuestionTextSizeChange = onQuestionTextSizeChange,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-
-                false -> {
+                        .fillMaxSize()
+                        .padding(contentPadding)
+                        .consumeWindowInsets(contentPadding)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 32.dp)
+                        .padding(top = 16.dp, bottom = 32.dp)
+                        .navigationBarsPadding(),
+                    horizontalArrangement = Arrangement.spacedBy(32.dp),
+                ) {
                     Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(contentPadding)
-                            .consumeWindowInsets(contentPadding)
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 16.dp),
+                        modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(32.dp),
                     ) {
                         BehaviorSection(
@@ -167,29 +133,63 @@ internal fun PreferencesScreen(
                             onSaveStatsChange = onSaveStatsChange,
                         )
 
-                        AppearanceSection(
-                            uiState = uiState,
-                            onFollowSystemChange = onFollowSystemChange,
-                            onColorSchemeChange = onColorSchemeChange,
-                            onDynamicColorSchemeChange = onDynamicColorSchemeChange,
-                            onQuestionTextSizeChange = onQuestionTextSizeChange,
-                        )
-
                         if (!isWeb) {
                             LocalizationSection(
                                 onLanguageClick = onLanguageClick,
                             )
                         }
+                    }
 
-                        Spacer(
-                            modifier = Modifier
-                                .height(200.dp)
-                                .navigationBarsPadding(),
+                    AppearanceSection(
+                        uiState = uiState,
+                        onFollowSystemChange = onFollowSystemChange,
+                        onColorSchemeChange = onColorSchemeChange,
+                        onDynamicColorSchemeChange = onDynamicColorSchemeChange,
+                        onQuestionTextSizeChange = onQuestionTextSizeChange,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+
+            false -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(contentPadding)
+                        .consumeWindowInsets(contentPadding)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(32.dp),
+                ) {
+                    BehaviorSection(
+                        uiState = uiState,
+                        onImmersiveModeChange = onImmersiveModeChange,
+                        onSaveStatsChange = onSaveStatsChange,
+                    )
+
+                    AppearanceSection(
+                        uiState = uiState,
+                        onFollowSystemChange = onFollowSystemChange,
+                        onColorSchemeChange = onColorSchemeChange,
+                        onDynamicColorSchemeChange = onDynamicColorSchemeChange,
+                        onQuestionTextSizeChange = onQuestionTextSizeChange,
+                    )
+
+                    if (!isWeb) {
+                        LocalizationSection(
+                            onLanguageClick = onLanguageClick,
                         )
                     }
+
+                    Spacer(
+                        modifier = Modifier
+                            .height(200.dp)
+                            .navigationBarsPadding(),
+                    )
                 }
             }
         }
+    }
 }
 
 @Composable
