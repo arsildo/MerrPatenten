@@ -87,11 +87,11 @@ internal fun DashboardScreen(
     val topBarGradient = remember(backgroundColor) {
         Brush.verticalGradient(
             0.00f to backgroundColor,
-            0.25f to backgroundColor.copy(alpha = 0.96f),
-            0.50f to backgroundColor.copy(alpha = 0.82f),
-            0.70f to backgroundColor.copy(alpha = 0.56f),
-            0.85f to backgroundColor.copy(alpha = 0.25f),
-            0.95f to backgroundColor.copy(alpha = 0.06f),
+            0.25f to backgroundColor.copy(alpha = 1f),
+            0.50f to backgroundColor.copy(alpha = 0.8f),
+            0.70f to backgroundColor.copy(alpha = 0.55f),
+            0.85f to backgroundColor.copy(alpha = 0.3f),
+            0.95f to backgroundColor.copy(alpha = 0.1f),
             1.00f to Color.Transparent,
         )
     }
