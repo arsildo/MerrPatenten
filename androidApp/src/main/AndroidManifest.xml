@@ -15,6 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MerrPatenten"
         tools:targetApi="35">
+        <profileable
+            android:shell="true"
+            tools:targetApi="29" />
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
