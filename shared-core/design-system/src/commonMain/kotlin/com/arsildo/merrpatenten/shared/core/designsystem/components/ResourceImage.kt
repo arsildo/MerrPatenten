@@ -28,20 +28,31 @@ fun ResourceImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
 ) {
-    val resource = remember(imageId) { getImageResource(imageId) }
-    if (resource == null) {
-        Image(
-            imageVector = ImgInfo,
-            contentDescription = contentDescription,
-            contentScale = contentScale,
-            modifier = modifier,
-        )
+    val usePainter = preferPainterResource || LocalInspectionMode.current
+    if (usePainter) {
+        val resource = remember(imageId) { getImageResource(imageId) }
+        if (resource == null) {
+            Image(
+                imageVector = ImgInfo,
+                contentDescription = contentDescription,
+                contentScale = contentScale,
+                modifier = modifier,
+            )
+        } else {
+            Image(
+                painter = painterResource(resource),
+                contentDescription = contentDescription,
+                contentScale = contentScale,
+                modifier = modifier,
+            )
+        }
         return
     }
-    val imageUri = remember(imageId) { if (preferPainterResource) null else getImageUri(imageId) }
-    if (imageUri == null || LocalInspectionMode.current) {
+
+    val imageUri = remember(imageId) { getImageUri(imageId) }
+    if (imageUri == null) {
         Image(
-            painter = painterResource(resource),
+            imageVector = ImgInfo,
             contentDescription = contentDescription,
             contentScale = contentScale,
             modifier = modifier,

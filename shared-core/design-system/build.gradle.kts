@@ -24,6 +24,7 @@ kotlin {
         }
         minSdk = 31
         androidResources.enable = true
+        withHostTest {}
     }
 
     iosArm64()
@@ -60,6 +61,9 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.appcompat)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
         }
     }
 }
