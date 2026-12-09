@@ -16,8 +16,8 @@ android {
     defaultConfig {
         applicationId = "com.arsildo.merrpatenten"
         minSdk = 31
-        versionCode = 58
-        versionName = "3.1.18"
+        versionCode = 59
+        versionName = "3.1.19"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
