@@ -111,6 +111,7 @@ ktlint-cli = { group = "io.github.ktlint.core", name = "ktlint-cli", version.ref
 [plugins]
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+composeHotReload = { id = "org.jetbrains.compose.hot-reload" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 
 androidApplication = { id = "com.android.application", version.ref = "agp" }

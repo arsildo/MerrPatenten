@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.koinCompiler)
+    alias(libs.plugins.composeHotReload)
 }
 
 android {
