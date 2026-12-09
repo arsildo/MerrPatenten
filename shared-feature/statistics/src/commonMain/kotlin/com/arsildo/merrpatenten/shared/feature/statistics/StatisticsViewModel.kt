@@ -16,6 +16,7 @@ internal data class StatisticsUiState(
     val results: List<ExamResult> = emptyList(),
     val saveResults: Boolean = true,
     val readinessScore: ReadinessScore = ReadinessScore.EMPTY,
+    val isLoading: Boolean = false,
 )
 
 internal class StatisticsViewModel(
@@ -31,11 +32,12 @@ internal class StatisticsViewModel(
             results = results,
             saveResults = saveResults,
             readinessScore = calculateReadinessScore(results),
+            isLoading = false,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = StatisticsUiState(),
+        initialValue = StatisticsUiState(isLoading = true),
     )
 
     fun deleteAllResults() {

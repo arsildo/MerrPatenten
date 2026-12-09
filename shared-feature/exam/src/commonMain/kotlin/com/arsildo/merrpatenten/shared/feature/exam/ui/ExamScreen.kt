@@ -18,6 +18,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,6 +43,8 @@ import com.arsildo.merrpatenten.shared.feature.exam.ui.components.ExamLegend
 import com.arsildo.merrpatenten.shared.feature.exam.ui.components.ExamPager
 import com.arsildo.merrpatenten.shared.feature.exam.ui.components.ExamTabletopContent
 import com.arsildo.merrpatenten.shared.feature.exam.ui.components.PagerNavigation
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -339,11 +342,21 @@ internal fun ExamScreen(
         ) {
             when {
                 uiState.questions.isEmpty() -> {
-                    LoadingIndicator(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .wrapContentSize(),
-                    )
+                    val isInspectionMode = LocalInspectionMode.current
+                    var showLoadingIndicator by remember { mutableStateOf(isInspectionMode) }
+                    LaunchedEffect(Unit) {
+                        if (!isInspectionMode) {
+                            delay(150.milliseconds)
+                            showLoadingIndicator = true
+                        }
+                    }
+                    if (showLoadingIndicator) {
+                        LoadingIndicator(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .wrapContentSize(),
+                        )
+                    }
                 }
 
                 adaptiveInfo.isTabletop -> {
