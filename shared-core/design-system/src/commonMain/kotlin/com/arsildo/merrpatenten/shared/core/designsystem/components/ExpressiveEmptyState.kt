@@ -1,12 +1,6 @@
 package com.arsildo.merrpatenten.shared.core.designsystem.components
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -28,10 +22,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -43,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -60,9 +54,13 @@ import com.arsildo.merrpatenten.shared.core.designsystem.icons.SearchX
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.Star
 import com.arsildo.merrpatenten.shared.core.designsystem.isWeb
 import com.arsildo.merrpatenten.shared.core.designsystem.semanticColors
+import kotlin.math.PI
+import kotlin.math.sin
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Visual tone for [ExpressiveEmptyState], mapping each mood to a curated
@@ -128,6 +126,7 @@ fun ExpressiveEmptyState(
         ) {
             MorphingShapeBadge(
                 icon = icon,
+                tone = tone,
                 polygons = polygons,
                 containerColor = containerColor,
                 contentColor = contentColor,
@@ -201,10 +200,46 @@ fun ExpressiveEmptyState(
     }
 }
 
+private val toneMorphCache = mutableMapOf<EmptyStateTone, List<Morph>>()
+
+private fun buildMorphs(polygons: List<RoundedPolygon>): List<Morph> = List(polygons.size) { index ->
+    Morph(polygons[index], polygons[(index + 1) % polygons.size])
+}
+
+private fun RoundedPolygon.writeToPath(path: Path) {
+    val cubics = cubics
+    if (cubics.isEmpty()) return
+    path.moveTo(cubics[0].anchor0X, cubics[0].anchor0Y)
+    for (i in cubics.indices) {
+        val cubic = cubics[i]
+        path.cubicTo(
+            cubic.control0X,
+            cubic.control0Y,
+            cubic.control1X,
+            cubic.control1Y,
+            cubic.anchor1X,
+            cubic.anchor1Y,
+        )
+    }
+    path.close()
+}
+
+private class MorphPathCache {
+    val path = Path()
+    val matrix = Matrix()
+    var tone: EmptyStateTone? = null
+    var morphIndex: Int = -1
+    var progress: Float = Float.NaN
+    var width: Float = Float.NaN
+    var height: Float = Float.NaN
+    var usesMorph: Boolean = false
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MorphingShapeBadge(
     icon: ImageVector,
+    tone: EmptyStateTone,
     polygons: List<RoundedPolygon>,
     containerColor: Color,
     contentColor: Color,
@@ -214,12 +249,9 @@ private fun MorphingShapeBadge(
     val motionScheme = MaterialTheme.motionScheme
     val scope = rememberCoroutineScope()
 
-    val morphs = remember(polygons) {
-        List(polygons.size) { index ->
-            Morph(polygons[index], polygons[(index + 1) % polygons.size])
-        }
-    }
-    var activeMorphIndex by remember(polygons) { mutableIntStateOf(0) }
+    var morphs by remember(tone) { mutableStateOf(toneMorphCache[tone]) }
+    var morphStep by remember(tone) { mutableIntStateOf(0) }
+    val activeMorphIndex = morphStep % polygons.size
     var tapGeneration by remember { mutableIntStateOf(0) }
     val morphProgress = remember { Animatable(0f) }
     val tapScale = remember { Animatable(1f) }
@@ -228,54 +260,33 @@ private fun MorphingShapeBadge(
     // main thread busy for as long as an empty state is on screen. There the badge only animates on entry and tap.
     val ambientMotion = !isWeb
 
-    // Continuous spring-driven morph loop; restarts cleanly after tap interactions.
-    LaunchedEffect(polygons, tapGeneration) {
+    // Precompute Morphs off the main thread once per tone, then drive periodic and tap morphs.
+    // Between morphs, no animations run so the UI thread and ancestor Haze backdrop stay idle at 0 Hz.
+    LaunchedEffect(tone, tapGeneration) {
+        val readyMorphs = morphs ?: toneMorphCache[tone] ?: withContext(Dispatchers.Default) {
+            buildMorphs(polygons)
+        }.also { built ->
+            toneMorphCache[tone] = built
+        }
+        if (morphs == null) {
+            morphs = readyMorphs
+        }
+
         if (tapGeneration > 0) {
             morphProgress.animateTo(1f, motionScheme.defaultSpatialSpec())
-            activeMorphIndex = (activeMorphIndex + 1) % morphs.size
+            morphStep++
             morphProgress.snapTo(0f)
         }
         if (!ambientMotion) return@LaunchedEffect
         while (true) {
-            delay(2200L.milliseconds)
+            delay(3000L.milliseconds)
             morphProgress.animateTo(1f, motionScheme.slowSpatialSpec())
-            activeMorphIndex = (activeMorphIndex + 1) % morphs.size
+            morphStep++
             morphProgress.snapTo(0f)
         }
     }
 
-    val ambientRotation: State<Float>
-    val breathe: State<Float>
-    if (ambientMotion) {
-        val infiniteTransition = rememberInfiniteTransition(label = "empty_state_ambient")
-        ambientRotation = infiniteTransition.animateFloat(
-            initialValue = 0f,
-            targetValue = 360f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 24000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart,
-            ),
-            label = "shape_rotation",
-        )
-        breathe = infiniteTransition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 3200, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "ambient_breathe",
-        )
-    } else {
-        ambientRotation = remember { mutableFloatStateOf(0f) }
-        breathe = remember { mutableFloatStateOf(0f) }
-    }
-
-    // Pre-allocated Path and Matrix reused every frame to avoid GC churn.
-    val corePath = remember { Path() }
-    val haloPath = remember { Path() }
-    val scaleMatrix = remember { Matrix() }
-
+    val pathCache = remember { MorphPathCache() }
     val haloColor = containerColor.copy(alpha = 0.28f)
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -298,31 +309,55 @@ private fun MorphingShapeBadge(
                 }
             }
             .drawBehind {
-                val morph = morphs[activeMorphIndex]
+                val readyMorphs = morphs
                 val clampedProgress = morphProgress.value.coerceIn(0f, 1f)
-                val coreSize = size.minDimension * 0.72f
-                val haloSize = coreSize * (1.16f + 0.05f * breathe.value)
+                val usesMorph = clampedProgress > 0f && readyMorphs != null
 
-                // Soft breathing outer halo matching the morphing silhouette
-                haloPath.rewind()
-                morph.toPath(progress = clampedProgress, path = haloPath, startAngle = 0)
-                scaleMatrix.reset()
-                scaleMatrix.scale(x = haloSize, y = haloSize)
-                haloPath.transform(scaleMatrix)
-                haloPath.translate(size.center - haloPath.getBounds().center)
-                rotate(degrees = -ambientRotation.value * 0.5f, pivot = size.center) {
-                    drawPath(path = haloPath, color = haloColor)
+                if (
+                    pathCache.tone != tone ||
+                    pathCache.morphIndex != activeMorphIndex ||
+                    pathCache.progress != clampedProgress ||
+                    pathCache.width != size.width ||
+                    pathCache.height != size.height ||
+                    pathCache.usesMorph != usesMorph
+                ) {
+                    val coreSize = size.minDimension * 0.72f
+                    pathCache.path.rewind()
+                    if (usesMorph) {
+                        readyMorphs[activeMorphIndex].toPath(
+                            progress = clampedProgress,
+                            path = pathCache.path,
+                            startAngle = 0,
+                        )
+                    } else {
+                        polygons[activeMorphIndex].writeToPath(pathCache.path)
+                    }
+                    pathCache.matrix.reset()
+                    pathCache.matrix.scale(x = coreSize, y = coreSize)
+                    pathCache.path.transform(pathCache.matrix)
+                    pathCache.path.translate(size.center - pathCache.path.getBounds().center)
+                    pathCache.tone = tone
+                    pathCache.morphIndex = activeMorphIndex
+                    pathCache.progress = clampedProgress
+                    pathCache.width = size.width
+                    pathCache.height = size.height
+                    pathCache.usesMorph = usesMorph
                 }
 
-                // Main morphing MaterialShapes polygon
-                corePath.rewind()
-                morph.toPath(progress = clampedProgress, path = corePath, startAngle = 0)
-                scaleMatrix.reset()
-                scaleMatrix.scale(x = coreSize, y = coreSize)
-                corePath.transform(scaleMatrix)
-                corePath.translate(size.center - corePath.getBounds().center)
-                rotate(degrees = ambientRotation.value, pivot = size.center) {
-                    drawPath(path = corePath, color = containerColor)
+                val pulse = sin(clampedProgress * PI.toFloat())
+                val haloScale = 1.16f + 0.05f * pulse
+                val rotationDegrees = ((morphStep + clampedProgress) * 18f) % 720f
+
+                // Outer halo reuses the cached corePath via canvas transform instead of recomputing toPath()
+                withTransform({
+                    rotate(degrees = -rotationDegrees * 0.5f, pivot = size.center)
+                    scale(scaleX = haloScale, scaleY = haloScale, pivot = size.center)
+                }) {
+                    drawPath(path = pathCache.path, color = haloColor)
+                }
+
+                rotate(degrees = rotationDegrees, pivot = size.center) {
+                    drawPath(path = pathCache.path, color = containerColor)
                 }
             },
         contentAlignment = Alignment.Center,
@@ -334,7 +369,8 @@ private fun MorphingShapeBadge(
             modifier = Modifier
                 .size(40.dp)
                 .graphicsLayer {
-                    val iconScale = 0.96f + 0.06f * breathe.value
+                    val pulse = sin(morphProgress.value.coerceIn(0f, 1f) * PI.toFloat())
+                    val iconScale = 1f + 0.05f * pulse
                     scaleX = iconScale
                     scaleY = iconScale
                 },
