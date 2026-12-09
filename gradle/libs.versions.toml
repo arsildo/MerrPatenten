@@ -1,10 +1,10 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.5.0"
-compose-multiplatform = "1.14.0-alpha01+dev5335"
+compose-multiplatform = "1.14.0-alpha01+dev5349"
 compose-material3-adaptive = "1.4.0-alpha02+dev5307"
 ksp = "2.3.14"
-ktlint = "2.0.0-ALPHA-5"
+ktlint = "2.0.0"
 
 ## Android
 androidx-activity = "1.14.0-alpha03"
@@ -19,7 +19,7 @@ androidx-sqlite = "2.8.0-alpha04"
 
 # JetBrains Lifecycle & Navigation 3
 androidx-lifecycle = "2.11.0"
-androidx-navigation3 = "1.3.0-alpha01+dev5335"
+androidx-navigation3 = "1.3.0-alpha01+dev5349"
 navigation3-browser = "1.1.0"
 androidx-savedstate = "1.4.0"
 kotlinx-coroutines = "1.11.0"
@@ -27,9 +27,9 @@ kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 
 koin-bom = "4.3.0-Beta1"
-koin-plugin = "1.2.4"
+koin-plugin = "1.3.0-Beta1"
 
-coil-bom = "3.6.3"
+coil-bom = "3.7.0"
 filekit = "0.17.1"
 haze = "2.2.0"
 
