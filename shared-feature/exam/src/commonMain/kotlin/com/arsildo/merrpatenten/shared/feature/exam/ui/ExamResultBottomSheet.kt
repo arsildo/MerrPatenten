@@ -73,12 +73,16 @@ internal fun ExamResultBottomSheet(
     onDismiss: () -> Unit,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
+    val colorScheme = MaterialTheme.colorScheme
+    val semanticColors = MaterialTheme.semanticColors
     val hasPassed = uiState.isPassed
-    val heroContent = if (hasPassed) MaterialTheme.semanticColors.onSuccessContainer else MaterialTheme.colorScheme.onErrorContainer
+    val heroContent = if (hasPassed) semanticColors.onSuccessContainer else colorScheme.onErrorContainer
     val heroIcon = if (hasPassed) CircleCheck else CircleX
-    val heroIconColor = if (hasPassed) MaterialTheme.semanticColors.success else MaterialTheme.colorScheme.error
+    val heroIconColor = if (hasPassed) semanticColors.success else colorScheme.error
     val trueLabel = stringResource(Res.string.true_checkbox)
     val falseLabel = stringResource(Res.string.false_checkbox)
+    val questionNumberTemplate = stringResource(Res.string.question_number_format)
+    val questionStatusTemplate = stringResource(Res.string.question_status_format)
     val answeredShape = MaterialShapes.Cookie6Sided.toShape()
     val unansweredShape = MaterialShapes.Slanted.toShape()
 
@@ -174,30 +178,33 @@ internal fun ExamResultBottomSheet(
                 val isCorrect = page < uiState.mistakePositions.size && uiState.mistakePositions[page] == 0
 
                 val container = if (uiState.isCompleted) {
-                    if (isCorrect) MaterialTheme.semanticColors.successContainer else MaterialTheme.colorScheme.errorContainer
+                    if (isCorrect) semanticColors.successContainer else colorScheme.errorContainer
                 } else if (hasResponse) {
-                    MaterialTheme.colorScheme.primaryContainer
+                    colorScheme.primaryContainer
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainerHigh
+                    colorScheme.surfaceContainerHigh
                 }
 
                 val content = if (uiState.isCompleted) {
-                    if (isCorrect) MaterialTheme.semanticColors.onSuccessContainer else MaterialTheme.colorScheme.onErrorContainer
+                    if (isCorrect) semanticColors.onSuccessContainer else colorScheme.onErrorContainer
                 } else if (hasResponse) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
+                    colorScheme.onPrimaryContainer
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                    colorScheme.onSurfaceVariant
                 }
 
                 val statusText = if (isCorrect) trueLabel else falseLabel
-                val questionTitle = stringResource(Res.string.question_number_format, page + 1)
+                val questionTitle = questionNumberTemplate.replace("%1\$d", (page + 1).toString())
+                val contentDescription = questionStatusTemplate
+                    .replace("%1\$s", questionTitle)
+                    .replace("%2\$s", statusText)
 
                 QuestionResultGridItem(
                     title = page,
                     containerColor = container,
                     contentColor = content,
                     shape = if (hasResponse) answeredShape else unansweredShape,
-                    contentDescription = stringResource(Res.string.question_status_format, questionTitle, statusText),
+                    contentDescription = contentDescription,
                     onClick = {
                         hapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentTick)
                         onQuestionClick(page)
