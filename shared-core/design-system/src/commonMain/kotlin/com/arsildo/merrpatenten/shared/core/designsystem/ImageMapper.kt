@@ -518,6 +518,34 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
     else -> null
 }
 
+@Suppress("MagicNumber")
+fun hasImageResource(id: Int): Boolean = when (id) {
+    in 1..11,
+    in 13..64,
+    in 66..151,
+    in 154..195,
+    in 197..201,
+    in 203..212,
+    in 214..285,
+    in 287..306,
+    in 383..386,
+    in 501..502,
+    in 506..521,
+    in 531..535,
+    in 537..575,
+    in 578..592,
+    in 595..608,
+    in 612..670,
+    in 695..699,
+    in 701..709,
+    in 713..721,
+    in 900..923,
+    in 950..960,
+    -> true
+
+    else -> false
+}
+
 private val jpgImageIds = setOf(
     87, 88, 89, 160, 166, 168, 274, 306, 644, 645, 670, 696, 701, 911, 915,
 )
@@ -525,7 +553,7 @@ private val jpgImageIds = setOf(
 private val pngImageIds = setOf(207)
 
 fun getImageUri(id: Int): String? {
-    if (getImageResource(id) == null) return null
+    if (!hasImageResource(id)) return null
     val ext = when (id) {
         in jpgImageIds -> "jpg"
         in pngImageIds -> "png"
