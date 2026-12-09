@@ -1,10 +1,14 @@
 package com.arsildo.merrpatenten.shared.feature.catalog.navigation
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.NavDisplay
 import com.arsildo.merrpatenten.shared.core.designsystem.components.EmptyStateTone
 import com.arsildo.merrpatenten.shared.core.designsystem.components.ExpressiveEmptyState
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.BookOpen
@@ -51,7 +55,9 @@ fun EntryProviderScope<NavKey>.catalogEntry(
     }
 
     entry<SignDetail>(
-        metadata = ListDetailSceneStrategy.detailPane(),
+        metadata = ListDetailSceneStrategy.detailPane() +
+            NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() } +
+            NavDisplay.popTransitionSpec { fadeIn() togetherWith fadeOut() },
     ) { key ->
         SignDetailRoute(
             signId = key.signId,

@@ -39,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -59,7 +58,10 @@ import com.arsildo.merrpatenten.shared.core.model.RoadSign
 import com.arsildo.merrpatenten.shared.core.model.SignCategory
 import com.arsildo.merrpatenten.shared.feature.catalog.SignDetailUiState
 import com.arsildo.merrpatenten.shared.feature.catalog.SignDetailViewModel
+import com.arsildo.merrpatenten.shared.feature.catalog.ui.components.catalogSignImageSharedKey
+import com.arsildo.merrpatenten.shared.feature.catalog.ui.components.catalogSignThumbCacheKey
 import merrpatenten.shared_core.design_system.generated.resources.*
+import navigation.navSharedElement
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -101,15 +103,7 @@ internal fun SignDetailScreen(
         topBar = {
             TopAppBar(
                 windowInsets = windowInsets,
-                title = {
-                    Text(
-                        text = sign?.title ?: stringResource(Res.string.catalog_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
+                title = {},
                 navigationIcon = {
                     if (!adaptiveInfo.isDualPane) {
                         IconButton(onClick = onBackPress) {
@@ -141,6 +135,7 @@ internal fun SignDetailScreen(
             SignDetailBody(
                 sign = sign,
                 relatedQuestions = uiState.relatedQuestions,
+                sharedElementEnabled = !adaptiveInfo.isDualPane,
                 onImageDetailsClick = onImageDetailsClick,
                 modifier = Modifier
                     .padding(contentPadding)
@@ -154,6 +149,7 @@ internal fun SignDetailScreen(
 internal fun SignDetailBody(
     sign: RoadSign,
     relatedQuestions: List<Question> = emptyList(),
+    sharedElementEnabled: Boolean = true,
     onImageDetailsClick: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -191,9 +187,14 @@ internal fun SignDetailBody(
                     ResourceImage(
                         imageId = sign.imageResNumber,
                         contentDescription = sign.title,
+                        placeholderMemoryCacheKey = catalogSignThumbCacheKey(sign.imageResNumber),
                         modifier = Modifier
                             .fillMaxWidth(0.85f)
-                            .aspectRatio(1f),
+                            .aspectRatio(1f)
+                            .navSharedElement(
+                                key = catalogSignImageSharedKey(sign.id),
+                                enabled = sharedElementEnabled,
+                            ),
                     )
 
                     // Zoom Prompt Pill

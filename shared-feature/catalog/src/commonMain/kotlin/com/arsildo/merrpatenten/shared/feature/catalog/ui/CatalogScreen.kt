@@ -149,6 +149,7 @@ private fun CatalogScreen(
         CatalogListPane(
             uiState = uiState,
             selectedSignId = selectedSignId,
+            sharedElementEnabled = !adaptiveInfo.isDualPane,
             onCategorySelected = { category ->
                 hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onCategorySelected(category)
@@ -173,6 +174,7 @@ private fun CatalogScreen(
 private fun CatalogListPane(
     uiState: CatalogUiState,
     selectedSignId: Int?,
+    sharedElementEnabled: Boolean,
     onCategorySelected: (category: SignCategory) -> Unit,
     onSignClick: (id: Int) -> Unit,
     contentPadding: PaddingValues,
@@ -235,6 +237,7 @@ private fun CatalogListPane(
                     RoadSignCard(
                         sign = sign,
                         selected = sign.id == selectedSignId,
+                        sharedElementEnabled = sharedElementEnabled,
                         onClick = { onSignClick(sign.id) },
                         modifier = Modifier.animateItem(),
                     )

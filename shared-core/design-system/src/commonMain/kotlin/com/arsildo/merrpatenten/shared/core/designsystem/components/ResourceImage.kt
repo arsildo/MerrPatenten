@@ -7,6 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
 import com.arsildo.merrpatenten.shared.core.designsystem.getImageResource
 import com.arsildo.merrpatenten.shared.core.designsystem.getImageUri
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.ImgInfo
@@ -27,6 +29,8 @@ fun ResourceImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,
+    memoryCacheKey: String? = null,
+    placeholderMemoryCacheKey: String? = null,
 ) {
     val usePainter = preferPainterResource || LocalInspectionMode.current
     if (usePainter) {
@@ -58,8 +62,22 @@ fun ResourceImage(
             modifier = modifier,
         )
     } else {
+        val platformContext = LocalPlatformContext.current
+        val model = remember(platformContext, imageUri, memoryCacheKey, placeholderMemoryCacheKey) {
+            if (memoryCacheKey == null && placeholderMemoryCacheKey == null) {
+                imageUri
+            } else {
+                ImageRequest.Builder(platformContext)
+                    .data(imageUri)
+                    .apply {
+                        if (memoryCacheKey != null) memoryCacheKey(memoryCacheKey)
+                        if (placeholderMemoryCacheKey != null) placeholderMemoryCacheKey(placeholderMemoryCacheKey)
+                    }
+                    .build()
+            }
+        }
         AsyncImage(
-            model = imageUri,
+            model = model,
             contentDescription = contentDescription,
             contentScale = contentScale,
             modifier = modifier,

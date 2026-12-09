@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +45,7 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import navigation.BottomSheetSceneStrategy
 import navigation.ListDetailSceneStrategy
+import navigation.LocalSharedTransitionScope
 import navigation.rememberNavigator
 import navigation.toEntries
 import org.jetbrains.compose.resources.stringResource
@@ -167,57 +169,64 @@ fun MerrPatentenApp() {
         Box(
             modifier = Modifier.fillMaxHeight(),
         ) {
-            NavDisplay(
-                entries = entries,
-                sceneStrategies = sceneStrategies,
-                transitionSpec = {
-                    val initialIndex = topLevelIndexByContentKey[initialState.entries.lastOrNull()?.contentKey]
-                    val targetIndex = topLevelIndexByContentKey[targetState.entries.lastOrNull()?.contentKey]
-                    if (initialIndex != null && targetIndex != null && initialIndex != targetIndex) {
-                        if (adaptiveInfo.isCompact) {
-                            if (targetIndex > initialIndex) {
-                                slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
-                            } else {
-                                slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
-                            }
-                        } else {
-                            fadeIn() togetherWith fadeOut()
-                        }
-                    } else {
-                        defaultTransitionSpec<NavKey>()(this)
-                    }
-                },
-                popTransitionSpec = {
-                    val initialIndex = topLevelIndexByContentKey[initialState.entries.lastOrNull()?.contentKey]
-                    val targetIndex = topLevelIndexByContentKey[targetState.entries.lastOrNull()?.contentKey]
-                    if (initialIndex != null && targetIndex != null && initialIndex != targetIndex) {
-                        if (adaptiveInfo.isCompact) {
-                            if (targetIndex > initialIndex) {
-                                slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
-                            } else {
-                                slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
-                            }
-                        } else {
-                            fadeIn() togetherWith fadeOut()
-                        }
-                    } else {
-                        defaultPopTransitionSpec<NavKey>()(this)
-                    }
-                },
-                onBack = dropUnlessResumed {
-                    if (navigator.canGoBack) {
-                        navigator.goBack()
-                    } else {
-                        navigator.popRoot()
-                    }
-                },
+            SharedTransitionLayout(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
                     // Compose on the web repaints the whole canvas every frame, so a backdrop blur over the
                     // full screen costs a lot of main-thread time on phones. The web toolbar is opaque instead.
                     .then(if (isWeb) Modifier else Modifier.hazeSource(state = hazeState)),
-            )
+            ) {
+                CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+                    NavDisplay(
+                        entries = entries,
+                        sceneStrategies = sceneStrategies,
+                        sharedTransitionScope = this,
+                        transitionSpec = {
+                            val initialIndex = topLevelIndexByContentKey[initialState.entries.lastOrNull()?.contentKey]
+                            val targetIndex = topLevelIndexByContentKey[targetState.entries.lastOrNull()?.contentKey]
+                            if (initialIndex != null && targetIndex != null && initialIndex != targetIndex) {
+                                if (adaptiveInfo.isCompact) {
+                                    if (targetIndex > initialIndex) {
+                                        slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+                                    } else {
+                                        slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
+                                    }
+                                } else {
+                                    fadeIn() togetherWith fadeOut()
+                                }
+                            } else {
+                                defaultTransitionSpec<NavKey>()(this)
+                            }
+                        },
+                        popTransitionSpec = {
+                            val initialIndex = topLevelIndexByContentKey[initialState.entries.lastOrNull()?.contentKey]
+                            val targetIndex = topLevelIndexByContentKey[targetState.entries.lastOrNull()?.contentKey]
+                            if (initialIndex != null && targetIndex != null && initialIndex != targetIndex) {
+                                if (adaptiveInfo.isCompact) {
+                                    if (targetIndex > initialIndex) {
+                                        slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+                                    } else {
+                                        slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
+                                    }
+                                } else {
+                                    fadeIn() togetherWith fadeOut()
+                                }
+                            } else {
+                                defaultPopTransitionSpec<NavKey>()(this)
+                            }
+                        },
+                        onBack = dropUnlessResumed {
+                            if (navigator.canGoBack) {
+                                navigator.goBack()
+                            } else {
+                                navigator.popRoot()
+                            }
+                        },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
             // floating vertical toolbar
             AnimatedVisibility(
                 visible = !adaptiveInfo.isCompact && showFloatingToolbar,

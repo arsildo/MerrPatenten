@@ -25,9 +25,20 @@ import com.arsildo.merrpatenten.shared.core.designsystem.components.ResourceImag
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.Split
 import com.arsildo.merrpatenten.shared.core.model.RoadSign
 import com.arsildo.merrpatenten.shared.core.model.SignCategory
+import navigation.navSharedElement
+
+internal fun catalogSignImageSharedKey(signId: Int): String = "catalog-sign-image-$signId"
+
+internal fun catalogSignThumbCacheKey(imageResNumber: Int): String = "catalog-sign-thumb-$imageResNumber"
 
 @Composable
-fun RoadSignCard(sign: RoadSign, onClick: () -> Unit, modifier: Modifier = Modifier, selected: Boolean = false) {
+fun RoadSignCard(
+    sign: RoadSign,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    sharedElementEnabled: Boolean = true,
+) {
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
@@ -62,9 +73,14 @@ fun RoadSignCard(sign: RoadSign, onClick: () -> Unit, modifier: Modifier = Modif
                 ResourceImage(
                     imageId = sign.imageResNumber,
                     contentDescription = sign.title,
+                    memoryCacheKey = catalogSignThumbCacheKey(sign.imageResNumber),
                     modifier = Modifier
                         .fillMaxWidth(0.85f)
-                        .aspectRatio(1f),
+                        .aspectRatio(1f)
+                        .navSharedElement(
+                            key = catalogSignImageSharedKey(sign.id),
+                            enabled = sharedElementEnabled,
+                        ),
                 )
 
                 if (sign.code.isNotEmpty()) {
