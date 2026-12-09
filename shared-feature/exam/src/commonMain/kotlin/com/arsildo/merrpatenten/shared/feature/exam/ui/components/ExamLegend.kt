@@ -9,7 +9,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -126,9 +129,14 @@ private fun QuestionCounterPill(pagerState: PagerState, modifier: Modifier = Mod
 
 @Composable
 private fun ExamTimerBadge(timer: () -> String, modifier: Modifier = Modifier) {
-    val timerText = timer()
-    val isLowTime =
-        timerText.startsWith("0") && (timerText.startsWith("00:") || timerText.startsWith("01:") || timerText.startsWith("02:"))
+    val currentTimer by rememberUpdatedState(timer)
+    val isLowTime by remember {
+        derivedStateOf {
+            val timerText = currentTimer()
+            timerText.startsWith("0") &&
+                (timerText.startsWith("00:") || timerText.startsWith("01:") || timerText.startsWith("02:"))
+        }
+    }
     Surface(
         shape = CircleShape,
         color = if (isLowTime) {
@@ -153,13 +161,22 @@ private fun ExamTimerBadge(timer: () -> String, modifier: Modifier = Modifier) {
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
             )
-            Text(
-                text = timerText,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-            )
+            ExamTimerText(timer = timer)
         }
     }
+}
+
+@Composable
+private fun ExamTimerText(timer: () -> String) {
+    val baseStyle = MaterialTheme.typography.labelLarge
+    val tabularStyle = remember(baseStyle) {
+        baseStyle.copy(fontFeatureSettings = "tnum")
+    }
+    Text(
+        text = timer(),
+        style = tabularStyle,
+        fontWeight = FontWeight.Bold,
+    )
 }
 
 @Preview
