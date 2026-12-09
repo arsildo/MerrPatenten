@@ -257,7 +257,6 @@ fun MerrPatentenApp() {
                         val label = stringResource(labelRes)
                         FloatingToolbarNavItem(
                             selected = selected,
-                            hazeState = hazeState,
                             icon = icon,
                             label = label,
                             onClick = { navigator.navigate(key) },

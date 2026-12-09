@@ -11,7 +11,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,7 +37,6 @@ import com.arsildo.merrpatenten.shared.core.designsystem.icons.Settings
 import com.arsildo.merrpatenten.shared.core.designsystem.isWeb
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.blur.materials.HazeMaterials
 import dev.chrisbanes.haze.rememberHazeState
@@ -98,16 +96,15 @@ internal fun MerrPatentenHorizontalFloatingToolbar(
 @Composable
 internal fun FloatingToolbarNavItem(
     selected: Boolean,
-    hazeState: HazeState,
     icon: ImageVector,
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
-    val hazeAlpha by animateFloatAsState(
+    val indicatorAlpha = animateFloatAsState(
         targetValue = if (selected) 1f else 0f,
-        label = "FloatingToolbarItemHazeAlpha",
+        label = "FloatingToolbarItemIndicatorAlpha",
     )
     val contentColor by animateColorAsState(
         targetValue = if (selected) {
@@ -117,30 +114,19 @@ internal fun FloatingToolbarNavItem(
         },
         label = "FloatingToolbarItemContent",
     )
+    val indicatorColor = MaterialTheme.colorScheme.secondaryContainer
+    val indicatorMaxAlpha = if (isWeb) 1f else 0.72f
 
     Row(
         modifier = modifier
             .height(48.dp)
             .clip(CircleShape)
-            .then(
-                if (isWeb) {
-                    val indicatorColor = MaterialTheme.colorScheme.secondaryContainer
-                    Modifier.drawBehind { drawRect(indicatorColor, alpha = hazeAlpha) }
-                } else {
-                    Modifier.hazeBlur(
-                        input = HazeInput.Backdrop(hazeState),
-                        style = HazeMaterials.thin(
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        ).then(
-                            remember {
-                                HazeBlurStyle {
-                                    alpha(hazeAlpha)
-                                }
-                            },
-                        ),
-                    )
-                },
-            )
+            .drawBehind {
+                val alpha = indicatorAlpha.value * indicatorMaxAlpha
+                if (alpha > 0f) {
+                    drawRect(color = indicatorColor, alpha = alpha)
+                }
+            }
             .clickable(
                 onClick = {
                     hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -187,7 +173,6 @@ private fun FloatingToolbarNavItemSelectedPreview() {
     MerrPatentenTheme {
         FloatingToolbarNavItem(
             selected = true,
-            hazeState = rememberHazeState(),
             icon = House,
             label = "Ballina",
             onClick = {},
@@ -201,7 +186,6 @@ private fun FloatingToolbarNavItemUnselectedPreview() {
     MerrPatentenTheme {
         FloatingToolbarNavItem(
             selected = false,
-            hazeState = rememberHazeState(),
             icon = BookOpen,
             label = "Sinjalistika",
             onClick = {},
@@ -217,35 +201,30 @@ private fun MerrPatentenHorizontalFloatingToolbarPreview() {
         MerrPatentenHorizontalFloatingToolbar(hazeState = hazeState) {
             FloatingToolbarNavItem(
                 selected = true,
-                hazeState = hazeState,
                 icon = House,
                 label = "Ballina",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = BookOpen,
                 label = "Sinjalistika",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = BookBookmark,
                 label = "Gabimet",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = GraphStar,
                 label = "Statistikat",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = Settings,
                 label = "Cilësimet",
                 onClick = {},
@@ -262,35 +241,30 @@ private fun MerrPatentenHorizontalFloatingToolbarDarkPreview() {
         MerrPatentenHorizontalFloatingToolbar(hazeState = hazeState) {
             FloatingToolbarNavItem(
                 selected = true,
-                hazeState = hazeState,
                 icon = House,
                 label = "Ballina",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = BookOpen,
                 label = "Sinjalistika",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = BookBookmark,
                 label = "Gabimet",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = GraphStar,
                 label = "Statistikat",
                 onClick = {},
             )
             FloatingToolbarNavItem(
                 selected = false,
-                hazeState = hazeState,
                 icon = Settings,
                 label = "Cilësimet",
                 onClick = {},
