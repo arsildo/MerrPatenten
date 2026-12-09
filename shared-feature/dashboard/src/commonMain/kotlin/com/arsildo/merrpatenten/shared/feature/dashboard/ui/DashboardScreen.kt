@@ -1,17 +1,21 @@
 package com.arsildo.merrpatenten.shared.feature.dashboard.ui
 
+import androidx.compose.animation.core.EaseIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -26,16 +30,38 @@ import com.arsildo.merrpatenten.shared.core.designsystem.adaptive.rememberStartT
 import com.arsildo.merrpatenten.shared.core.designsystem.adaptive.rememberWindowAdaptiveInfo
 import com.arsildo.merrpatenten.shared.core.designsystem.adaptive.startPadding
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.Info
+import com.arsildo.merrpatenten.shared.core.designsystem.isWeb
 import com.arsildo.merrpatenten.shared.feature.dashboard.DashboardUiState
 import com.arsildo.merrpatenten.shared.feature.dashboard.DashboardViewModel
 import com.arsildo.merrpatenten.shared.feature.dashboard.ui.components.ExamSection
 import com.arsildo.merrpatenten.shared.feature.dashboard.ui.components.LearningSection
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazePerformanceMode
+import dev.chrisbanes.haze.HazeProgressive
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import merrpatenten.shared_core.design_system.generated.resources.Res
 import merrpatenten.shared_core.design_system.generated.resources.app_name
 import merrpatenten.shared_core.design_system.generated.resources.app_tagline
 import merrpatenten.shared_core.design_system.generated.resources.info
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+
+private val TopBarProgressiveBlur = HazeProgressive.verticalGradient(
+    startIntensity = 1f,
+    endIntensity = 0f,
+    easing = EaseIn,
+)
+
+// Feathers the downscaled blur layer out across the bottom padding so no resolution seam appears.
+private val TopBarBlurMask = Brush.verticalGradient(
+    0.00f to Color.Black,
+    0.85f to Color.Black,
+    1.00f to Color.Transparent,
+)
 
 @Composable
 internal fun DashboardRoute(
@@ -84,15 +110,52 @@ internal fun DashboardScreen(
 
     val windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
     val backgroundColor = MaterialTheme.colorScheme.background
-    val topBarGradient = remember(backgroundColor) {
-        Brush.verticalGradient(
-            0.00f to backgroundColor,
-            0.25f to backgroundColor.copy(alpha = 1f),
-            0.50f to backgroundColor.copy(alpha = 0.8f),
-            0.70f to backgroundColor.copy(alpha = 0.55f),
-            0.85f to backgroundColor.copy(alpha = 0.3f),
-            0.95f to backgroundColor.copy(alpha = 0.1f),
-            1.00f to Color.Transparent,
+    val scrollState = rememberScrollState()
+    val hazeState = if (isWeb) null else rememberHazeState()
+    val topBarModifier = if (hazeState == null) {
+        val topBarGradient = remember(backgroundColor) {
+            Brush.verticalGradient(
+                0.00f to backgroundColor,
+                0.25f to backgroundColor.copy(alpha = 1f),
+                0.50f to backgroundColor.copy(alpha = 0.8f),
+                0.70f to backgroundColor.copy(alpha = 0.55f),
+                0.85f to backgroundColor.copy(alpha = 0.3f),
+                0.95f to backgroundColor.copy(alpha = 0.1f),
+                1.00f to Color.Transparent,
+            )
+        }
+        Modifier.background(brush = topBarGradient)
+    } else {
+        val blurFadeDistancePx = with(LocalDensity.current) { 16.dp.toPx() }
+        val topBarBlurAlpha = remember(scrollState, blurFadeDistancePx) {
+            derivedStateOf {
+                (scrollState.value / blurFadeDistancePx).coerceIn(0f, 1f)
+            }
+        }
+        val hazeInput = remember(hazeState) { HazeInput.Backdrop(hazeState) }
+        val topBarBlurStyle = remember(backgroundColor, topBarBlurAlpha) {
+            val tintAlpha = if (backgroundColor.luminance() >= 0.5f) 0.72f else 0.78f
+            val colorEffects = listOf(HazeColorEffect.tint(backgroundColor.copy(alpha = tintAlpha)))
+            val fallbackEffect = HazeColorEffect.tint(backgroundColor)
+            HazeBlurStyle {
+                blurRadius(16.dp)
+                // Progressive blur cannot fuse noise with tint; disable Softlight noise pass.
+                noiseFactor(0f)
+                backgroundColor(backgroundColor)
+                colorEffects(colorEffects)
+                fallbackColorEffect(fallbackEffect)
+                progressive(TopBarProgressiveBlur)
+                mask(TopBarBlurMask)
+                // Stays 0 at rest to skip GPU blur passes; read in node without recomposition.
+                alpha(topBarBlurAlpha.value)
+            }
+        }
+        Modifier.hazeBlur(
+            input = hazeInput,
+            style = topBarBlurStyle,
+            // 0.5x capture scale cuts GPU work ~4x vs Balanced and avoids API 31-32 multi-band layers.
+            performanceMode = HazePerformanceMode.Performance,
+            expandLayerBounds = false,
         )
     }
 
@@ -101,7 +164,7 @@ internal fun DashboardScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 windowInsets = windowInsets,
-                modifier = Modifier.background(brush = topBarGradient),
+                modifier = topBarModifier,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,
                     scrolledContainerColor = Color.Transparent,
@@ -125,7 +188,7 @@ internal fun DashboardScreen(
                         )
                     }
                 },
-                contentPadding = PaddingValues(top = 16.dp),
+                contentPadding = PaddingValues(top = 16.dp, bottom = 16.dp),
             )
         },
         floatingActionButton = {
@@ -158,15 +221,18 @@ internal fun DashboardScreen(
         },
         contentWindowInsets = windowInsets,
     ) { contentPadding ->
+        val scrollContentModifier = Modifier
+            .fillMaxSize()
+            .then(if (hazeState != null) Modifier.hazeSource(state = hazeState) else Modifier)
+            .verticalScroll(scrollState)
+            .padding(contentPadding)
+            .consumeWindowInsets(contentPadding)
+
         if (isMultiColumn) {
             Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(contentPadding)
-                    .consumeWindowInsets(contentPadding)
+                modifier = scrollContentModifier
                     .padding(horizontal = 32.dp)
-                    .padding(top = 16.dp, bottom = 32.dp)
+                    .padding(bottom = 32.dp)
                     .navigationBarsPadding(),
                 horizontalArrangement = Arrangement.spacedBy(32.dp),
             ) {
@@ -186,13 +252,9 @@ internal fun DashboardScreen(
             }
         } else {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(contentPadding)
-                    .consumeWindowInsets(contentPadding)
+                modifier = scrollContentModifier
                     .padding(horizontal = 16.dp)
-                    .padding(top = 32.dp, bottom = 128.dp + floatingToolbarClearance)
+                    .padding(top = 16.dp, bottom = 128.dp + floatingToolbarClearance)
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
