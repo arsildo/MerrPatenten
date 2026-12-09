@@ -96,7 +96,10 @@ fun MerrPatentenApp() {
         val currentTopLevel = navigator.currentTab ?: Dashboard
         val showFloatingToolbar = when (navigator.currentKey) {
             is Exam, is ExamResultBottomSheet, is ExitExamBottomSheet, is ZoomableImage,
-            is Bookmarks, is ClearBookmarksBottomSheet, is BookmarksPractice, is BookmarksPracticeResultBottomSheet,
+            is Bookmarks,
+            is ClearBookmarksBottomSheet,
+            is BookmarksPractice,
+            is BookmarksPracticeResultBottomSheet,
             -> false
 
             else -> navigator.state.currentSubStack?.none {
