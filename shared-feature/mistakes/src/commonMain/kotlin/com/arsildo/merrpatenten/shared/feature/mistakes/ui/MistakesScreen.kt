@@ -210,12 +210,12 @@ fun MistakesScreen(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
             )
 
-            if (uiState.mistakes.isEmpty()) {
+            if (uiState.mistakes.isEmpty() && !uiState.isLoading) {
                 MistakesEmptyView(
                     isFiltered = uiState.searchQuery.isNotBlank(),
                     modifier = Modifier.fillMaxSize(),
                 )
-            } else {
+            } else if (uiState.mistakes.isNotEmpty()) {
                 val deleteItemContentDescription = stringResource(Res.string.mistakes_delete_item)
                 val correctAnswerPrefix = stringResource(Res.string.correct_answer_feedback)
                 LazyVerticalGrid(

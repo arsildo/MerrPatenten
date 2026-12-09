@@ -205,7 +205,7 @@ private fun CatalogListPane(
         }
 
         // Results Grid
-        if (uiState.items.isEmpty()) {
+        if (uiState.items.isEmpty() && !uiState.isLoading) {
             ExpressiveEmptyState(
                 icon = SearchX,
                 title = stringResource(Res.string.catalog_empty_results),
@@ -214,7 +214,7 @@ private fun CatalogListPane(
                     .fillMaxSize()
                     .padding(bottom = contentPadding.calculateBottomPadding()),
             )
-        } else {
+        } else if (uiState.items.isNotEmpty()) {
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 140.dp),
                 contentPadding = PaddingValues(

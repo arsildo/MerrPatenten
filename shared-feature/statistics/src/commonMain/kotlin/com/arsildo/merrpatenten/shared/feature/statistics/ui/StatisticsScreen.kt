@@ -128,6 +128,8 @@ internal fun StatisticsScreen(
                 .fillMaxSize(),
         ) {
             when {
+                uiState.isLoading -> Unit
+
                 !uiState.saveResults -> ExpressiveEmptyState(
                     icon = CloudExclamationPoint,
                     title = stringResource(Res.string.results_storing_disabled),

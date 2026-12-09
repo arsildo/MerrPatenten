@@ -21,6 +21,7 @@ data class CatalogUiState(
     val searchQuery: String = "",
     val items: List<RoadSign> = emptyList(),
     val isSearching: Boolean = false,
+    val isLoading: Boolean = false,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -30,7 +31,7 @@ class CatalogViewModel(private val catalogRepository: CatalogRepository) : ViewM
     private val _searchQuery = MutableStateFlow("")
     private val _isSearching = MutableStateFlow(false)
 
-    private val _filteredItems: StateFlow<List<RoadSign>> = combine(
+    private val _filteredItems: Flow<List<RoadSign>> = combine(
         _selectedCategory,
         _searchQuery,
     ) { category, query ->
@@ -45,11 +46,7 @@ class CatalogViewModel(private val catalogRepository: CatalogRepository) : ViewM
         } else {
             catalogRepository.searchSigns(query, category)
         }
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = emptyList(),
-    )
+    }
 
     val uiState: StateFlow<CatalogUiState> = combine(
         _selectedCategory,
@@ -62,11 +59,12 @@ class CatalogViewModel(private val catalogRepository: CatalogRepository) : ViewM
             searchQuery = query,
             items = items,
             isSearching = isSearching,
+            isLoading = false,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = CatalogUiState(),
+        initialValue = CatalogUiState(isLoading = true),
     )
 
     fun onCategorySelected(category: SignCategory) {
