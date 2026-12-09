@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -223,18 +224,28 @@ internal fun ExamQuestionMap(
 
 @Composable
 private fun QuestionMapTimerBadge(timer: () -> String) {
-    val timerText = timer()
-    if (timerText.isNotEmpty()) {
+    val currentTimer by rememberUpdatedState(timer)
+    val hasTimer by remember { derivedStateOf { currentTimer().isNotEmpty() } }
+    if (hasTimer) {
         Badge(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {
-            Text(
-                text = timerText,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-            )
+            QuestionMapTimerText(timer = timer)
         }
     }
+}
+
+@Composable
+private fun QuestionMapTimerText(timer: () -> String) {
+    val baseStyle = MaterialTheme.typography.labelMedium
+    val tabularStyle = remember(baseStyle) {
+        baseStyle.copy(fontFeatureSettings = "tnum")
+    }
+    Text(
+        text = timer(),
+        style = tabularStyle,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+    )
 }
