@@ -1,6 +1,5 @@
 package com.arsildo.merrpatenten.shared.feature.exam.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material3.LinearProgressIndicator
@@ -12,12 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.arsildo.merrpatenten.shared.core.designsystem.adaptive.rememberAppAdaptiveInfo
-import com.arsildo.merrpatenten.shared.core.designsystem.components.EndExamButton
-import com.arsildo.merrpatenten.shared.core.designsystem.components.ExitExamButton
-import com.arsildo.merrpatenten.shared.core.designsystem.components.RestartExamButton
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.CheckCheck
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.LogOut
-import com.arsildo.merrpatenten.shared.core.designsystem.icons.RotateCcw
 import com.arsildo.merrpatenten.shared.core.designsystem.semanticColors
 import com.arsildo.merrpatenten.shared.feature.exam.ExamUiState
 import merrpatenten.shared_core.design_system.generated.resources.Res
@@ -30,9 +23,6 @@ internal fun ExamDualPaneContent(
     timerProvider: () -> String,
     pagerState: PagerState,
     progressProvider: () -> Float,
-    endExamVisible: Boolean,
-    onShowEndExamClick: () -> Unit,
-    onOpenMapClick: () -> Unit,
     onImageDetailsClick: (index: Int) -> Unit,
     onToggleBookmark: (questionId: Int) -> Unit,
     onCheckFalseAtPage: (page: Int) -> Unit,
@@ -74,10 +64,8 @@ internal fun ExamDualPaneContent(
                     ExamLegend(
                         pagerState = pagerState,
                         timer = timerProvider,
-                        endExamVisible = endExamVisible,
-                        onMapClick = onOpenMapClick,
-                        onShowEndExamClick = onShowEndExamClick,
                         showMapButton = false,
+                        showEndExamButton = false,
                     )
 
                     LinearProgressIndicator(
@@ -109,45 +97,13 @@ internal fun ExamDualPaneContent(
                         .fillMaxWidth(),
                 )
 
-                // Bottom Controls for Question Navigation & Exam Termination
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    if (!uiState.immersiveMode) {
-                        PagerNavigation(
-                            onPreviousPageClick = onPreviousPageClick,
-                            onNextPageClick = onNextPageClick,
-                        )
-                    }
-
-                    AnimatedVisibility(endExamVisible || uiState.isCompleted) {
-                        if (uiState.isCompleted) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                RestartExamButton(
-                                    icon = RotateCcw,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = onRestartExamClick,
-                                )
-                                ExitExamButton(
-                                    icon = LogOut,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = onExitExamClick,
-                                )
-                            }
-                        } else {
-                            EndExamButton(
-                                icon = CheckCheck,
-                                modifier = Modifier.fillMaxWidth(),
-                                onClick = onCompleteExamClick,
-                            )
-                        }
-                    }
+                // Bottom Controls for Question Navigation
+                if (!uiState.immersiveMode) {
+                    PagerNavigation(
+                        onPreviousPageClick = onPreviousPageClick,
+                        onNextPageClick = onNextPageClick,
+                        modifier = Modifier.padding(16.dp),
+                    )
                 }
             }
         }
@@ -174,8 +130,9 @@ internal fun ExamDualPaneContent(
                     timerProvider = timerProvider,
                     currentPageProvider = { pagerState.currentPage },
                     onQuestionClick = onPageSelected,
-                    onRestartExamClick = null,
-                    onExitExamClick = null,
+                    onCompleteExamClick = onCompleteExamClick,
+                    onRestartExamClick = onRestartExamClick,
+                    onExitExamClick = onExitExamClick,
                     modifier = Modifier.fillMaxSize(),
                 )
             }

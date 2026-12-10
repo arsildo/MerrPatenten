@@ -20,8 +20,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.arsildo.merrpatenten.shared.core.designsystem.ERRORS_ALLOWED
 import com.arsildo.merrpatenten.shared.core.designsystem.QUESTIONS_IN_EXAM
+import com.arsildo.merrpatenten.shared.core.designsystem.components.EndExamButton
 import com.arsildo.merrpatenten.shared.core.designsystem.components.ExitExamButton
 import com.arsildo.merrpatenten.shared.core.designsystem.components.RestartExamButton
+import com.arsildo.merrpatenten.shared.core.designsystem.icons.CheckCheck
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.CircleCheck
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.CircleX
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.LogOut
@@ -38,6 +40,7 @@ internal fun ExamQuestionMap(
     timerProvider: () -> String = { "" },
     currentPageProvider: (() -> Int)? = null,
     onQuestionClick: (page: Int) -> Unit,
+    onCompleteExamClick: (() -> Unit)? = null,
     onExitExamClick: (() -> Unit)? = null,
     onRestartExamClick: (() -> Unit)? = null,
     minItemSize: Dp = 48.dp,
@@ -190,8 +193,20 @@ internal fun ExamQuestionMap(
             )
         }
 
-        // Action Buttons if available and completed
-        if (uiState.isCompleted && (onRestartExamClick != null || onExitExamClick != null)) {
+        // Action Buttons
+        if (!uiState.isCompleted && onCompleteExamClick != null) {
+            item(
+                key = "end_exam_action",
+                span = { GridItemSpan(maxLineSpan) },
+                contentType = "end_exam_action",
+            ) {
+                EndExamButton(
+                    icon = CheckCheck,
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                    onClick = onCompleteExamClick,
+                )
+            }
+        } else if (uiState.isCompleted && (onRestartExamClick != null || onExitExamClick != null)) {
             item(
                 key = "exam_actions",
                 span = { GridItemSpan(maxLineSpan) },
@@ -199,7 +214,7 @@ internal fun ExamQuestionMap(
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     if (onRestartExamClick != null) {
                         RestartExamButton(

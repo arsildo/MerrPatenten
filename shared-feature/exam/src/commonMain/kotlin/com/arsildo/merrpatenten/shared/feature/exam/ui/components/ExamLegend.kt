@@ -34,11 +34,12 @@ import org.jetbrains.compose.resources.stringResource
 internal fun ExamLegend(
     pagerState: PagerState,
     timer: () -> String,
-    endExamVisible: Boolean,
-    onMapClick: () -> Unit,
-    onShowEndExamClick: () -> Unit,
+    endExamVisible: Boolean = false,
+    onMapClick: () -> Unit = {},
+    onShowEndExamClick: () -> Unit = {},
     modifier: Modifier = Modifier,
     showMapButton: Boolean = true,
+    showEndExamButton: Boolean = true,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
     Row(
@@ -75,36 +76,38 @@ internal fun ExamLegend(
         // Timer Badge
         ExamTimerBadge(timer = timer)
 
-        val rotationState = animateFloatAsState(
-            targetValue = if (endExamVisible) 180f else 0f,
-            label = "EndExamRotation",
-            animationSpec = tween(durationMillis = 350),
-        )
-
-        val actionColor by animateColorAsState(
-            targetValue = if (endExamVisible) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-            label = "EndExamColor",
-        )
-
-        FilledTonalIconButton(
-            onClick = {
-                hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                onShowEndExamClick()
-            },
-            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = actionColor.copy(alpha = 0.12f),
-                contentColor = actionColor,
-            ),
-            shape = CircleShape,
-            modifier = Modifier.size(40.dp),
-        ) {
-            Icon(
-                imageVector = if (endExamVisible) ArrowUp else CircleX,
-                contentDescription = stringResource(Res.string.toggle_end_exam),
-                modifier = Modifier
-                    .size(22.dp)
-                    .graphicsLayer { rotationZ = rotationState.value },
+        if (showEndExamButton) {
+            val rotationState = animateFloatAsState(
+                targetValue = if (endExamVisible) 180f else 0f,
+                label = "EndExamRotation",
+                animationSpec = tween(durationMillis = 350),
             )
+
+            val actionColor by animateColorAsState(
+                targetValue = if (endExamVisible) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                label = "EndExamColor",
+            )
+
+            FilledTonalIconButton(
+                onClick = {
+                    hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onShowEndExamClick()
+                },
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = actionColor.copy(alpha = 0.12f),
+                    contentColor = actionColor,
+                ),
+                shape = CircleShape,
+                modifier = Modifier.size(40.dp),
+            ) {
+                Icon(
+                    imageVector = if (endExamVisible) ArrowUp else CircleX,
+                    contentDescription = stringResource(Res.string.toggle_end_exam),
+                    modifier = Modifier
+                        .size(22.dp)
+                        .graphicsLayer { rotationZ = rotationState.value },
+                )
+            }
         }
     }
 }
