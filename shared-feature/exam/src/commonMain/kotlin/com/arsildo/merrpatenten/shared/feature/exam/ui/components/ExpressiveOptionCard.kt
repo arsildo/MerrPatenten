@@ -99,7 +99,7 @@ internal fun ExpressiveOptionCard(
                 Icon(
                     imageVector = if (checked) iconSelected else iconUnselected,
                     contentDescription = null,
-                    tint = if (checked) selectedBorderColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (checked) contentColor else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(22.dp),
                 )
             }

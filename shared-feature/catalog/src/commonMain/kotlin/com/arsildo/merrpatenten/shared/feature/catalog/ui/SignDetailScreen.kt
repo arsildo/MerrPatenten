@@ -401,9 +401,9 @@ internal fun SignDetailBody(
                                         Surface(
                                             shape = MaterialTheme.shapes.small,
                                             color = if (isCorrectAnswer) {
-                                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
+                                                MaterialTheme.colorScheme.primaryContainer
                                             } else {
-                                                MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.7f)
+                                                MaterialTheme.colorScheme.errorContainer
                                             },
                                         ) {
                                             Text(
@@ -417,9 +417,9 @@ internal fun SignDetailBody(
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 color = if (isCorrectAnswer) {
-                                                    MaterialTheme.colorScheme.primary
+                                                    MaterialTheme.colorScheme.onPrimaryContainer
                                                 } else {
-                                                    MaterialTheme.colorScheme.error
+                                                    MaterialTheme.colorScheme.onErrorContainer
                                                 },
                                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                             )

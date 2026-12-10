@@ -76,7 +76,6 @@ internal fun ExamResultBottomSheet(
     val colorScheme = MaterialTheme.colorScheme
     val semanticColors = MaterialTheme.semanticColors
     val hasPassed = uiState.isPassed
-    val heroContent = if (hasPassed) semanticColors.onSuccessContainer else colorScheme.onErrorContainer
     val heroIcon = if (hasPassed) CircleCheck else CircleX
     val heroIconColor = if (hasPassed) semanticColors.success else colorScheme.error
     val trueLabel = stringResource(Res.string.true_checkbox)
@@ -162,7 +161,7 @@ internal fun ExamResultBottomSheet(
                                         if (hasPassed) Res.string.exam_passed_subtitle else failedSubtitle,
                                     ),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = heroContent.copy(alpha = 0.8f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                         }

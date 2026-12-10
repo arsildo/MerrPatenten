@@ -23,7 +23,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.arsildo.merrpatenten.shared.core.designsystem.MerrPatentenTheme
 import com.arsildo.merrpatenten.shared.core.designsystem.QUESTIONS_IN_EXAM
-import com.arsildo.merrpatenten.shared.core.designsystem.Red
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.ArrowUp
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.CircleX
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.LayoutGrid
@@ -83,7 +82,7 @@ internal fun ExamLegend(
         )
 
         val actionColor by animateColorAsState(
-            targetValue = if (endExamVisible) MaterialTheme.colorScheme.primary else Red,
+            targetValue = if (endExamVisible) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             label = "EndExamColor",
         )
 

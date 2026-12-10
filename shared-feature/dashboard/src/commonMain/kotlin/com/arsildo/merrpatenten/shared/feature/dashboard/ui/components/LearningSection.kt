@@ -6,7 +6,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
@@ -19,6 +18,7 @@ import com.arsildo.merrpatenten.shared.core.designsystem.icons.BookBookmark
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.BookOpen
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.Star
 import com.arsildo.merrpatenten.shared.core.designsystem.icons.Timer
+import com.arsildo.merrpatenten.shared.core.designsystem.semanticColors
 import com.arsildo.merrpatenten.shared.feature.dashboard.DashboardUiState
 import merrpatenten.shared_core.design_system.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
@@ -53,10 +53,8 @@ internal fun LearningSection(
             icon = Timer,
             onClick = { onStartBlitzExamClick("B") },
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer
-                    .copy(alpha = 0.35f)
-                    .compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh),
-                contentColor = MaterialTheme.colorScheme.onSurface,
+                containerColor = MaterialTheme.semanticColors.infoContainer,
+                contentColor = MaterialTheme.semanticColors.onInfoContainer,
             ),
         )
 
@@ -78,12 +76,14 @@ internal fun LearningSection(
             colors = CardDefaults.cardColors(
                 containerColor = if (uiState.mistakesCount > 0) {
                     MaterialTheme.colorScheme.errorContainer
-                        .copy(alpha = 0.45f)
-                        .compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)
                 } else {
                     MaterialTheme.colorScheme.surfaceContainerHigh
                 },
-                contentColor = MaterialTheme.colorScheme.onSurface,
+                contentColor = if (uiState.mistakesCount > 0) {
+                    MaterialTheme.colorScheme.onErrorContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
             ),
         )
 
@@ -105,12 +105,14 @@ internal fun LearningSection(
             colors = CardDefaults.cardColors(
                 containerColor = if (uiState.bookmarksCount > 0) {
                     MaterialTheme.colorScheme.primaryContainer
-                        .copy(alpha = 0.45f)
-                        .compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)
                 } else {
                     MaterialTheme.colorScheme.surfaceContainerHigh
                 },
-                contentColor = MaterialTheme.colorScheme.onSurface,
+                contentColor = if (uiState.bookmarksCount > 0) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
             ),
         )
 

@@ -46,7 +46,6 @@ internal fun ExamQuestionMap(
     val hasPassed = uiState.errors <= ERRORS_ALLOWED
     val heroContent = if (hasPassed) MaterialTheme.semanticColors.onSuccessContainer else MaterialTheme.colorScheme.onErrorContainer
     val heroIcon = if (hasPassed) CircleCheck else CircleX
-    val heroIconColor = if (hasPassed) MaterialTheme.semanticColors.success else MaterialTheme.colorScheme.error
 
     val completedCount = remember(uiState.responseList) {
         uiState.responseList.count { it.isNotBlank() }
@@ -85,7 +84,7 @@ internal fun ExamQuestionMap(
                         Icon(
                             imageVector = heroIcon,
                             contentDescription = null,
-                            tint = heroIconColor,
+                            tint = heroContent,
                             modifier = Modifier.size(32.dp),
                         )
                         Column {
@@ -96,7 +95,7 @@ internal fun ExamQuestionMap(
                                 text = "${uiState.errors} $errorLabel",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = heroIconColor,
+                                color = heroContent,
                             )
                             Text(
                                 text = stringResource(if (hasPassed) Res.string.passed else Res.string.failed),

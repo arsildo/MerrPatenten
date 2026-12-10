@@ -332,9 +332,9 @@ fun MistakesPracticeScreen(
                                         },
                                         contentDescription = null,
                                         tint = if (uiState.isAnswerCorrect) {
-                                            MaterialTheme.semanticColors.success
+                                            MaterialTheme.semanticColors.onSuccessContainer
                                         } else {
-                                            MaterialTheme.colorScheme.error
+                                            MaterialTheme.colorScheme.onErrorContainer
                                         },
                                         modifier = Modifier.size(28.dp),
                                     )
@@ -444,9 +444,9 @@ private fun PracticeOptionButton(
     }
 
     val iconTint = when {
-        isHighlightedAsCorrect -> MaterialTheme.semanticColors.success
-        isHighlightedAsWrong -> MaterialTheme.colorScheme.error
-        isSelected -> selectedBorderColor
+        isHighlightedAsCorrect -> MaterialTheme.semanticColors.onSuccessContainer
+        isHighlightedAsWrong -> MaterialTheme.colorScheme.onErrorContainer
+        isSelected -> selectedContentColor
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 

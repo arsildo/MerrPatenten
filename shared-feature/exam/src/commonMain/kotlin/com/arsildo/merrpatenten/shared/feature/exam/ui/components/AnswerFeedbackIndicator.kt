@@ -26,7 +26,6 @@ import org.jetbrains.compose.resources.stringResource
 internal fun AnswerFeedbackIndicator(correctAnswer: Boolean, modifier: Modifier = Modifier) {
     val containerColor = if (correctAnswer) MaterialTheme.semanticColors.successContainer else MaterialTheme.colorScheme.errorContainer
     val contentColor = if (correctAnswer) MaterialTheme.semanticColors.onSuccessContainer else MaterialTheme.colorScheme.onErrorContainer
-    val iconColor = if (correctAnswer) MaterialTheme.semanticColors.success else MaterialTheme.colorScheme.error
 
     Surface(
         shape = MaterialTheme.shapes.medium,
@@ -44,7 +43,7 @@ internal fun AnswerFeedbackIndicator(correctAnswer: Boolean, modifier: Modifier 
             Icon(
                 imageVector = if (correctAnswer) Check else X,
                 contentDescription = null,
-                tint = iconColor,
+                tint = contentColor,
                 modifier = Modifier.size(22.dp),
             )
             Text(

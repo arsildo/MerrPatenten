@@ -150,7 +150,7 @@ internal fun BookmarkToggleButton(isBookmarked: Boolean, onToggle: () -> Unit, m
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-            checkedContentColor = MaterialTheme.colorScheme.primary,
+            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
         modifier = modifier,
     ) {

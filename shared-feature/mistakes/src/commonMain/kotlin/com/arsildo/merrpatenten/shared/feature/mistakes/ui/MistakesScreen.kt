@@ -377,7 +377,7 @@ private fun MistakeQuestionCard(
                     Icon(
                         imageVector = if (isTrue) CircleCheck else CircleX,
                         contentDescription = null,
-                        tint = if (isTrue) MaterialTheme.semanticColors.success else MaterialTheme.colorScheme.error,
+                        tint = if (isTrue) MaterialTheme.semanticColors.onSuccessContainer else MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(18.dp),
                     )
                     Text(

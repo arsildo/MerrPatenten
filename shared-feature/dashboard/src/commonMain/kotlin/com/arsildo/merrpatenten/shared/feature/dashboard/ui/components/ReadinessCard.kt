@@ -52,6 +52,12 @@ fun ReadinessCard(
         ReadinessLevel.NEEDS_PRACTICE -> MaterialTheme.colorScheme.onErrorContainer
         ReadinessLevel.NOT_ENOUGH_DATA -> MaterialTheme.colorScheme.onSurfaceVariant
     }
+    val levelTextColor = when (readinessScore.level) {
+        ReadinessLevel.READY -> MaterialTheme.semanticColors.success
+        ReadinessLevel.IN_PROGRESS -> MaterialTheme.colorScheme.tertiary
+        ReadinessLevel.NEEDS_PRACTICE -> MaterialTheme.colorScheme.error
+        ReadinessLevel.NOT_ENOUGH_DATA -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
     val levelText = when (readinessScore.level) {
         ReadinessLevel.READY -> stringResource(Res.string.readiness_status_ready)
         ReadinessLevel.IN_PROGRESS -> stringResource(Res.string.readiness_status_in_progress)
@@ -118,7 +124,7 @@ fun ReadinessCard(
                             text = levelText,
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Medium,
-                            color = onBadgeColor,
+                            color = levelTextColor,
                         )
                     }
                 }
