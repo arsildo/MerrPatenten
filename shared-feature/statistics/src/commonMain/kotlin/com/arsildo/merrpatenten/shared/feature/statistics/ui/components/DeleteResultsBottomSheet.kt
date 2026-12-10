@@ -40,6 +40,7 @@ import com.arsildo.merrpatenten.shared.core.designsystem.icons.Trash
 import com.arsildo.merrpatenten.shared.feature.statistics.StatisticsViewModel
 import merrpatenten.shared_core.design_system.generated.resources.Res
 import merrpatenten.shared_core.design_system.generated.resources.results_delete
+import merrpatenten.shared_core.design_system.generated.resources.results_delete_confirm
 import merrpatenten.shared_core.design_system.generated.resources.results_delete_description
 import merrpatenten.shared_core.design_system.generated.resources.results_dismiss
 import org.jetbrains.compose.resources.stringResource
@@ -136,7 +137,7 @@ internal fun DeleteResultsBottomSheet(modifier: Modifier = Modifier, onConfirmCl
                 ),
             ) {
                 Text(
-                    text = stringResource(Res.string.results_delete),
+                    text = stringResource(Res.string.results_delete_confirm),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                 )

@@ -41,7 +41,7 @@ import com.arsildo.merrpatenten.shared.feature.mistakes.MistakesViewModel
 import merrpatenten.shared_core.design_system.generated.resources.Res
 import merrpatenten.shared_core.design_system.generated.resources.mistakes_clear_category
 import merrpatenten.shared_core.design_system.generated.resources.mistakes_clear_category_desc
-import merrpatenten.shared_core.design_system.generated.resources.results_confirm
+import merrpatenten.shared_core.design_system.generated.resources.mistakes_clear_confirm
 import merrpatenten.shared_core.design_system.generated.resources.results_dismiss
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -137,7 +137,7 @@ internal fun ClearMistakesBottomSheet(modifier: Modifier = Modifier, onConfirmCl
                 ),
             ) {
                 Text(
-                    text = stringResource(Res.string.results_confirm),
+                    text = stringResource(Res.string.mistakes_clear_confirm),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                 )

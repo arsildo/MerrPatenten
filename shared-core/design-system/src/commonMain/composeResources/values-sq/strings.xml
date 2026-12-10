@@ -92,6 +92,7 @@
     <string name="results_dismiss">Jo, kthehu</string>
     <string name="results_confirm">Në rregull</string>
     <string name="results_delete">Pastro të gjitha?</string>
+    <string name="results_delete_confirm">Pastro të gjitha</string>
     <string name="results_delete_description">Të gjitha rezultatet do të fshihen.</string>
     <string name="results_change">Ndrysho</string>
 
@@ -167,6 +168,7 @@
     <string name="mistakes_mastered_badge">U Zgjidh!</string>
     <string name="mistakes_clear_category">Pastro gabimet e kategorisë</string>
     <string name="mistakes_clear_category_desc">Të gjitha pyetjet e gabuara për këtë kategori do të fshihen.</string>
+    <string name="mistakes_clear_confirm">Pastro gabimet</string>
     <string name="mistakes_delete_item">Hiq nga lista e gabimeve</string>
     <string name="mistakes_practice_complete_title">Praktika Përfundoi!</string>
     <string name="mistakes_practice_complete_desc">Ju praktikuat %1$d pyetje. %2$d pyetje u përvetësuan dhe u hoqën nga blloku i gabimeve!</string>
@@ -190,6 +192,7 @@
     <string name="bookmarks_practice_title">Praktika e të Ruajturave</string>
     <string name="bookmarks_clear_category">Pastro të ruajturat e kategorisë</string>
     <string name="bookmarks_clear_category_desc">Të gjitha pyetjet e ruajtura për këtë kategori do të hiqen.</string>
+    <string name="bookmarks_clear_confirm">Pastro të ruajturat</string>
     <string name="bookmarks_toggle_add">Ruaj pyetjen</string>
     <string name="bookmarks_toggle_remove">Hiq nga të ruajturat</string>
     <string name="bookmarks_practice_complete_title">Praktika Përfundoi!</string>

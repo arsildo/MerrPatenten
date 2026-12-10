@@ -97,7 +97,7 @@ internal fun StatisticsScreen(
                     },
                     text = {
                         Text(
-                            text = stringResource(Res.string.results_delete),
+                            text = stringResource(Res.string.results_delete_confirm),
                             fontWeight = FontWeight.SemiBold,
                         )
                     },

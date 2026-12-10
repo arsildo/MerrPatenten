@@ -92,6 +92,7 @@
     <string name="results_dismiss">No, go back</string>
     <string name="results_confirm">OK</string>
     <string name="results_delete">Clear all?</string>
+    <string name="results_delete_confirm">Clear all</string>
     <string name="results_delete_description">All results will be deleted.</string>
     <string name="results_change">Change</string>
 
@@ -167,6 +168,7 @@
     <string name="mistakes_mastered_badge">Mastered!</string>
     <string name="mistakes_clear_category">Clear category mistakes</string>
     <string name="mistakes_clear_category_desc">All recorded mistakes for this category will be deleted.</string>
+    <string name="mistakes_clear_confirm">Clear mistakes</string>
     <string name="mistakes_delete_item">Remove from notebook</string>
     <string name="mistakes_practice_complete_title">Practice Finished!</string>
     <string name="mistakes_practice_complete_desc">You practiced %1$d questions. %2$d questions graduated and were removed from your notebook!</string>
@@ -190,6 +192,7 @@
     <string name="bookmarks_practice_title">Saved Practice</string>
     <string name="bookmarks_clear_category">Clear category bookmarks</string>
     <string name="bookmarks_clear_category_desc">All saved questions for this category will be removed.</string>
+    <string name="bookmarks_clear_confirm">Clear bookmarks</string>
     <string name="bookmarks_toggle_add">Save question</string>
     <string name="bookmarks_toggle_remove">Remove bookmark</string>
     <string name="bookmarks_practice_complete_title">Practice Finished!</string>
