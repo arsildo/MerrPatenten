@@ -58,6 +58,9 @@ kotlin {
 
             implementation(project.dependencies.platform(libs.coil.bom))
             implementation(libs.coil.compose)
+
+            implementation(libs.haze)
+            implementation(libs.haze.blur)
         }
         androidMain.dependencies {
             implementation(libs.androidx.appcompat)
