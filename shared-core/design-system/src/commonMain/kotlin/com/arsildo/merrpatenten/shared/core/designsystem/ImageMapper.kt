@@ -88,10 +88,6 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
     83 -> Res.drawable.img_83
     84 -> Res.drawable.img_84
     85 -> Res.drawable.img_85
-    86 -> Res.drawable.img_86
-    87 -> Res.drawable.img_87
-    88 -> Res.drawable.img_88
-    89 -> Res.drawable.img_89
     90 -> Res.drawable.img_90
     91 -> Res.drawable.img_91
     92 -> Res.drawable.img_92
@@ -123,33 +119,8 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
     118 -> Res.drawable.img_118
     119 -> Res.drawable.img_119
     120 -> Res.drawable.img_120
-    121 -> Res.drawable.img_121
-    122 -> Res.drawable.img_122
-    123 -> Res.drawable.img_123
-    124 -> Res.drawable.img_124
-    125 -> Res.drawable.img_125
     126 -> Res.drawable.img_126
     127 -> Res.drawable.img_127
-    128 -> Res.drawable.img_128
-    129 -> Res.drawable.img_129
-    130 -> Res.drawable.img_130
-    131 -> Res.drawable.img_131
-    132 -> Res.drawable.img_132
-    133 -> Res.drawable.img_133
-    134 -> Res.drawable.img_134
-    135 -> Res.drawable.img_135
-    136 -> Res.drawable.img_136
-    137 -> Res.drawable.img_137
-    138 -> Res.drawable.img_138
-    139 -> Res.drawable.img_139
-    140 -> Res.drawable.img_140
-    141 -> Res.drawable.img_141
-    142 -> Res.drawable.img_142
-    143 -> Res.drawable.img_143
-    144 -> Res.drawable.img_144
-    145 -> Res.drawable.img_145
-    146 -> Res.drawable.img_146
-    147 -> Res.drawable.img_147
     148 -> Res.drawable.img_148
     149 -> Res.drawable.img_149
     150 -> Res.drawable.img_150
@@ -163,9 +134,6 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
     160 -> Res.drawable.img_160
     161 -> Res.drawable.img_161
     162 -> Res.drawable.img_162
-    163 -> Res.drawable.img_163
-    164 -> Res.drawable.img_164
-    165 -> Res.drawable.img_165
     166 -> Res.drawable.img_166
     167 -> Res.drawable.img_167
     168 -> Res.drawable.img_168
@@ -237,72 +205,13 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
     237 -> Res.drawable.img_237
     238 -> Res.drawable.img_238
     239 -> Res.drawable.img_239
-    240 -> Res.drawable.img_240
-    241 -> Res.drawable.img_241
-    242 -> Res.drawable.img_242
-    243 -> Res.drawable.img_243
-    244 -> Res.drawable.img_244
-    245 -> Res.drawable.img_245
-    246 -> Res.drawable.img_246
-    247 -> Res.drawable.img_247
-    248 -> Res.drawable.img_248
-    249 -> Res.drawable.img_249
     250 -> Res.drawable.img_250
-    251 -> Res.drawable.img_251
-    252 -> Res.drawable.img_252
-    253 -> Res.drawable.img_253
-    254 -> Res.drawable.img_254
-    255 -> Res.drawable.img_255
-    256 -> Res.drawable.img_256
-    257 -> Res.drawable.img_257
-    258 -> Res.drawable.img_258
-    259 -> Res.drawable.img_259
-    260 -> Res.drawable.img_260
-    261 -> Res.drawable.img_261
-    262 -> Res.drawable.img_262
-    263 -> Res.drawable.img_263
-    264 -> Res.drawable.img_264
-    265 -> Res.drawable.img_265
-    266 -> Res.drawable.img_266
-    267 -> Res.drawable.img_267
-    268 -> Res.drawable.img_268
-    269 -> Res.drawable.img_269
-    270 -> Res.drawable.img_270
-    271 -> Res.drawable.img_271
-    272 -> Res.drawable.img_272
-    273 -> Res.drawable.img_273
-    274 -> Res.drawable.img_274
-    275 -> Res.drawable.img_275
-    276 -> Res.drawable.img_276
-    277 -> Res.drawable.img_277
-    278 -> Res.drawable.img_278
     279 -> Res.drawable.img_279
-    280 -> Res.drawable.img_280
-    281 -> Res.drawable.img_281
-    282 -> Res.drawable.img_282
-    283 -> Res.drawable.img_283
     284 -> Res.drawable.img_284
-    285 -> Res.drawable.img_285
-    287 -> Res.drawable.img_287
-    288 -> Res.drawable.img_288
-    289 -> Res.drawable.img_289
-    290 -> Res.drawable.img_290
-    291 -> Res.drawable.img_291
-    292 -> Res.drawable.img_292
-    293 -> Res.drawable.img_293
-    294 -> Res.drawable.img_294
-    295 -> Res.drawable.img_295
-    296 -> Res.drawable.img_296
-    297 -> Res.drawable.img_297
-    298 -> Res.drawable.img_298
-    299 -> Res.drawable.img_299
-    300 -> Res.drawable.img_300
-    301 -> Res.drawable.img_301
     302 -> Res.drawable.img_302
     303 -> Res.drawable.img_303
     304 -> Res.drawable.img_304
     305 -> Res.drawable.img_305
-    306 -> Res.drawable.img_306
     383 -> Res.drawable.img_383
     384 -> Res.drawable.img_384
     385 -> Res.drawable.img_385
@@ -457,29 +366,6 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
     668 -> Res.drawable.img_668
     669 -> Res.drawable.img_669
     670 -> Res.drawable.img_670
-    695 -> Res.drawable.img_695
-    696 -> Res.drawable.img_696
-    697 -> Res.drawable.img_697
-    698 -> Res.drawable.img_698
-    699 -> Res.drawable.img_699
-    701 -> Res.drawable.img_701
-    702 -> Res.drawable.img_702
-    703 -> Res.drawable.img_703
-    704 -> Res.drawable.img_704
-    705 -> Res.drawable.img_705
-    706 -> Res.drawable.img_706
-    707 -> Res.drawable.img_707
-    708 -> Res.drawable.img_708
-    709 -> Res.drawable.img_709
-    713 -> Res.drawable.img_713
-    714 -> Res.drawable.img_714
-    715 -> Res.drawable.img_715
-    716 -> Res.drawable.img_716
-    717 -> Res.drawable.img_717
-    718 -> Res.drawable.img_718
-    719 -> Res.drawable.img_719
-    720 -> Res.drawable.img_720
-    721 -> Res.drawable.img_721
     900 -> Res.drawable.img_900
     901 -> Res.drawable.img_901
     902 -> Res.drawable.img_902
@@ -499,7 +385,6 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
     916 -> Res.drawable.img_916
     917 -> Res.drawable.img_917
     918 -> Res.drawable.img_918
-    919 -> Res.drawable.img_919
     920 -> Res.drawable.img_920
     921 -> Res.drawable.img_921
     922 -> Res.drawable.img_922
@@ -522,12 +407,19 @@ fun getImageResource(id: Int): DrawableResource? = when (id) {
 fun hasImageResource(id: Int): Boolean = when (id) {
     in 1..11,
     in 13..64,
-    in 66..151,
-    in 154..195,
+    in 66..85,
+    in 90..120,
+    in 126..127,
+    in 148..151,
+    in 154..162,
+    in 166..195,
     in 197..201,
     in 203..212,
-    in 214..285,
-    in 287..306,
+    in 214..239,
+    250,
+    279,
+    284,
+    in 302..305,
     in 383..386,
     in 501..502,
     in 506..521,
@@ -536,28 +428,18 @@ fun hasImageResource(id: Int): Boolean = when (id) {
     in 578..592,
     in 595..608,
     in 612..670,
-    in 695..699,
-    in 701..709,
-    in 713..721,
-    in 900..923,
+    in 900..918,
+    in 920..923,
     in 950..960,
     -> true
 
     else -> false
 }
 
-private val jpgImageIds = setOf(
-    87, 88, 89, 160, 166, 168, 274, 306, 644, 645, 670, 696, 701, 911, 915,
-)
-
 private val pngImageIds = setOf(207)
 
 fun getImageUri(id: Int): String? {
     if (!hasImageResource(id)) return null
-    val ext = when (id) {
-        in jpgImageIds -> "jpg"
-        in pngImageIds -> "png"
-        else -> "webp"
-    }
+    val ext = if (id in pngImageIds) "png" else "webp"
     return Res.getUri("drawable/img_$id.$ext")
 }
